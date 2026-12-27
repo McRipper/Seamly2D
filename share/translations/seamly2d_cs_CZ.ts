@@ -1704,6 +1704,22 @@ p, li { white-space: pre-wrap; }
         <translation>Výběr</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometrie</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Délka:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Hodnota</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Úhel:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Atributy</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { white-space: pre-wrap; }
         <translation>Bod úplně vpravo</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>podle délky</translation>
     </message>
@@ -3507,6 +3531,27 @@ Zkuste prosím vrátit zpět poslední operaci nebo opravit poškozený vzorec.<
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Uložit chybovou zprávu</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Textové soubory</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Soubor %1 nelze uložit.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3614,6 +3659,10 @@ Zkuste prosím vrátit zpět poslední operaci nebo opravit poškozený vzorec.<
     <message>
         <source>%1 already exists.</source>
         <translation>%1 již existuje.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Chcete jej nahradit?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3748,6 +3797,13 @@ Zkuste prosím vrátit zpět poslední operaci nebo opravit poškozený vzorec.<
     <message>
         <source>Description:</source>
         <translation>Popis:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5329,6 +5385,123 @@ Program je poskytován TAK, JAK JE, BEZ JAKÉKOLI ZÁRUKY, VČETNĚ ZÁRUKY DESI
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Prohlížeč protokolů aplikace</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Název souboru</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Datum změny</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopírovat do schránky</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Uložit protokol</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Smazat protokol</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Smazat všechny staré protokoly</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Otevřít složku protokolů</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Aktuální relace</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Poslední den (24 hodin)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Poslední 2 dny</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Všechny soubory protokolů</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Nelze otevřít soubor: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Smazat soubor protokolu</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Opravdu chcete přesunout &apos;%1&apos; do koše?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Soubor &apos;%1&apos; se nepodařilo přesunout do koše. Může být uzamčen aktivní relací.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Žádné staré protokoly</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Neexistují žádné neaktivní soubory protokolu ke smazání.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Opravdu chcete přesunout %n starý soubor protokolu do koše?</numerusform>
+            <numerusform>Opravdu chcete přesunout %n staré soubory protokolu do koše?</numerusform>
+            <numerusform>Opravdu chcete přesunout %n starých souborů protokolu do koše?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Mazání nebylo dokončeno</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n soubor protokolu se nepodařilo přesunout do koše. Může být uzamčen jinou spuštěnou relací.</numerusform>
+            <numerusform>%n soubory protokolu se nepodařilo přesunout do koše. Mohou být uzamčeny jinou spuštěnou relací.</numerusform>
+            <numerusform>%n souborů protokolu se nepodařilo přesunout do koše. Mohou být uzamčeny jinou spuštěnou relací.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Uložit soubor protokolu</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Soubory protokolu (*.log);;Textové soubory (*.txt);;Všechny soubory (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Uložení se nezdařilo</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Soubor protokolu se nepodařilo uložit do &apos;%1&apos;:
+%2</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5599,6 +5772,10 @@ Chcete uložit své změny?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Nelze synchronizovat měření.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informace o dílu střihu</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6073,6 +6250,10 @@ Chcete uložit své změny?</translation>
         <translation>Nástroje pro vkládání nebo úpravu obrázků.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Informace o dílu střihu (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Finální měření</translation>
     </message>
@@ -6261,6 +6442,10 @@ Chcete uložit své změny?</translation>
         <translation>Exportovat kusy</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Informace o dílu střihu...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Nástroje pro detail</translation>
     </message>
@@ -6357,6 +6542,18 @@ Chcete uložit své změny?</translation>
         <translation>Zobrazit informace o dokumentu</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplikovat díl střihu</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Duplikovat vybraný díl střihu</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Prohlížeč souborů protokolů</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>Soubor s měřením neobsahuje všechna požadovaná měření.</translation>
     </message>
@@ -6369,16 +6566,32 @@ Chcete uložit své změny?</translation>
         <translation>&lt;b&gt;Nástroj::Operace - Rotace:&lt;/b&gt; Vyberte jeden nebo více objektů - Podržte &lt;b&gt;%1&lt;/b&gt; pro vícenásobný výběr, stiskněte &lt;b&gt;ENTER&lt;/b&gt; pro potvrzení výběru</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Nástroj::Operace - Rotace:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Nástroj::Operace - Zrcadlení po řádku:&lt;/b&gt; Vyberte jeden nebo více objektů - Podržte &lt;b&gt;%1&lt;/b&gt; pro vícenásobný výběr, stiskněte &lt;b&gt;ENTER&lt;/b&gt; pro potvrzení výběru</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Nástroj::Operace - Zrcadlení po řádku:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Nástroj::Operace - Zrcadlení podle osy:&lt;/b&gt; Vyberte jeden nebo více objektů - Podržte &lt;b&gt;%1&lt;/b&gt; pro vícenásobný výběr, stiskněte &lt;b&gt;ENTER&lt;/b&gt; pro potvrzení výběru</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Nástroj::Operace - Zrcadlení podle osy:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Nástroj::Operace - Přesun:&lt;/b&gt; Vyberte jeden nebo více objektů - Podržte &lt;b&gt;%1&lt;/b&gt; pro vícenásobný výběr, stiskněte &lt;b&gt;ENTER&lt;/b&gt; pro potvrzení výběru</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Nástroj::Operace - Přesun:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7158,6 +7371,10 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Vážná chyba!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nelze exportovat AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Chyba tisku</translation>
     </message>
@@ -7653,6 +7870,10 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Zářezy </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Název dílu:</translation>
     </message>
@@ -7993,6 +8214,46 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Křižovatka</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Čára</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
@@ -8043,6 +8304,18 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>VExternal</source>
         <translation>VExternal</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Konec</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8109,6 +8382,22 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Upravit šířku švového přídavku po</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Obilná řada</translation>
     </message>
@@ -8131,6 +8420,14 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Každý bod na cestě musí být jedinečný!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8272,6 +8569,14 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Aktuální švový přídavek</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>%1 kopie</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation> %1 kopie %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>přesunout popisek dílu vzoru</translation>
     </message>
@@ -8306,6 +8611,18 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>otočit čáru vláken</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Švová linie</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Řezací čára</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Kus:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8350,6 +8667,10 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Zobrazit popisek kusu</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplikát</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8434,6 +8755,14 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Aktualizovat úhel uzlu</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplikovat díl střihu</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(včetně švového přídavku)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8532,6 +8861,73 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Diagonální kříž</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informace o dílu střihu</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Zkopírovat tabulku do schránky pro vložení do tabulkového procesoru</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Exportovat tabulku jako soubor CSV</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Švová linie</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Řezací čára</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Délka obvodu dílu </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Název</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Dopis</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Množství</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Švový přídavek (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Stříhat na přehybu</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Vestavěné</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Žádný</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>díly</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Exportovat do CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Hodnoty oddělené čárkou</translation>
     </message>
 </context>
 <context>
@@ -9179,6 +9575,14 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Vždy používat aktuální pero</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Provozní nástroje</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Pro výběr více objektů použijte klávesu CTRL</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Dialogy</translation>
     </message>
@@ -9248,7 +9652,7 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     </message>
     <message>
         <source>Adapt colors to a dark background</source>
-        <translation type="unfinished">Přizpůsobit barvy tmavému pozadí</translation>
+        <translation>Přizpůsobit barvy tmavému pozadí</translation>
     </message>
 </context>
 <context>
@@ -9415,6 +9819,10 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Výřezy</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10879,6 +11287,10 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Exportovat kusy</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informace o dílu střihu</translation>
     </message>
     <message>
         <source>Layout</source>

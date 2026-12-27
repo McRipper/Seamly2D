@@ -129,7 +129,7 @@
     </message>
     <message>
         <source>Downloading installer %p% complete</source>
-        <translation>Asennusohjelman %p% lataus valmis</translation>
+        <translation>Asennusohjelman lataus %p% valmiina</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -530,7 +530,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Downloading installer %p% complete</source>
-        <translation>Asennusohjelman %p% lataus valmis</translation>
+        <translation>Asennusohjelman lataus %p% valmiina</translation>
     </message>
     <message>
         <source>Check For Updates</source>
@@ -1702,6 +1702,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Selection</source>
         <translation>Valinta</translation>
+    </message>
+    <message>
+        <source>Geometry</source>
+        <translation>Geometria</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Pituus:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Arvo</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Kulma:</translation>
     </message>
     <message>
         <source>Attributes</source>
@@ -2901,6 +2917,14 @@ p, li { white-space: pre-wrap; }
         <translation>Oikeanpuoleisin piste</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation>(Taiteviivan alku)</translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation>(Taiteviivan loppu)</translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>pituuden mukaan</translation>
     </message>
@@ -3507,6 +3531,27 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Tallenna virheilmoitus</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Tekstitiedostot</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Tiedostoa %1 ei voi tallentaa.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3614,6 +3659,10 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
     <message>
         <source>%1 already exists.</source>
         <translation>%1 on jo olemassa.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Haluatko korvata sen?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3748,6 +3797,13 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
     <message>
         <source>Description:</source>
         <translation>Kuvaus:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation>Aseta taitteelle</translation>
     </message>
 </context>
 <context>
@@ -4870,7 +4926,7 @@ All brand or product names are trademarks or registered trademarks of their resp
 Portions of this software © 2008-2026 The Qt Company Ltd.
 
 The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.</source>
-        <translation>Seamly2D on sovellus tietokone avusteiseen vaatenkaavojen suunnitteluun.
+        <translation>Seamly2D on sovellus tietokoneavusteiseen vaatekaavojen suunnitteluun.
 
 Seamly2D on ilmainen (avoimen lähdekoodin) ohjelmisto.
 
@@ -5331,6 +5387,125 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Sovelluslokin katseluohjelma</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Tiedostonimi</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Muokkauspäivä</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopioi leikepöydälle</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Tallenna loki</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Poista loki</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Poista kaikki vanhat lokit</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Avaa lokikansio</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulje</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Nykyinen istunto</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Viimeinen päivä (24 tuntia)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Viimeiset 2 päivää</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Kaikki lokitiedostot</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tiedostoa ei voi avata: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Poista lokitiedosto</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Haluatko varmasti siirtää tiedoston &apos;%1&apos; roskakoriin?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Tiedostoa &apos;%1&apos; ei voitu siirtää roskakoriin. Aktiivinen istunto saattaa pitää sitä lukittuna.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Ei vanhoja lokeja</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Poistettavia käyttämättömiä lokitiedostoja ei ole.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Haluatko varmasti siirtää %n vanhan lokitiedoston roskakoriin?</numerusform>
+            <numerusform>Haluatko varmasti siirtää %n vanhaa lokitiedostoa roskakoriin?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Poisto jäi kesken</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää sitä lukittuna.</numerusform>
+            <numerusform>%n lokitiedostoja ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää niitä lukittuina.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Tallenna lokitiedosto</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Lokitiedostot (*.log);;Tekstitiedostot (*.txt);;Kaikki tiedostot (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Tallennus epäonnistui</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Lokitiedostoa ei voitu tallentaa kohteeseen &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Poistaminen epäonnistui</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5601,6 +5776,10 @@ Haluatko tallentaa muutokset?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Mittausten synkronointi epäonnistui.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Kaavapalan tiedot</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6075,6 +6254,10 @@ Haluatko tallentaa muutokset?</translation>
         <translation>Työkalut kuvien lisäämiseen tai muokkaamiseen.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Kaavapalan tiedot (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Lopulliset mittaukset</translation>
     </message>
@@ -6263,6 +6446,10 @@ Haluatko tallentaa muutokset?</translation>
         <translation>Vie palat</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Kaavapalan tiedot...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Määrittelytyökalut</translation>
     </message>
@@ -6359,6 +6546,18 @@ Haluatko tallentaa muutokset?</translation>
         <translation>Näytä asiakirjan tiedot</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Monista kaavapala</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Monista valittu kaavapala</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Lokitiedostojen katseluohjelma</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>Mittaustiedosto ei sisällä kaikkia vaadittuja mittauksia.</translation>
     </message>
@@ -6371,16 +6570,32 @@ Haluatko tallentaa muutokset?</translation>
         <translation>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Valitse yksi tai useampi objekti - Pidä &lt;b&gt;%1&lt;/b&gt; painettuna valitaksesi useita, paina &lt;b&gt;ENTER&lt;/b&gt; vahvistaaksesi valinnan</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Valitse yksi tai useampi objekti – Napsauta valittua objektia poistaaksesi se valinnasta. Vahvista valinta painamalla &lt;b&gt;ENTER&lt;/b&gt;-näppäintä</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Peilikuva viivalla:&lt;/b&gt; Valitse yksi tai useampi objekti - Pidä &lt;b&gt;%1&lt;/b&gt;-näppäintä painettuna valitaksesi useita objekteja, paina &lt;b&gt;ENTER&lt;/b&gt;-näppäintä vahvistaaksesi valinnan</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Peilikuva viivalla:&lt;/b&gt; Valitse yksi tai useampi objekti – Napsauta valittua objektia poistaaksesi se valinnasta. Vahvista valinta painamalla &lt;b&gt;ENTER&lt;/b&gt;-näppäintä</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Peilikuva akselin mukaan:&lt;/b&gt; Valitse yksi tai useampi objekti - Pidä &lt;b&gt;%1&lt;/b&gt; painettuna useita valintoja varten, paina &lt;b&gt;ENTER&lt;/b&gt; vahvistaaksesi valinnan</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Peilikuva akselin mukaan:&lt;/b&gt; Valitse yksi tai useampi objekti – Napsauta valittua objektia poistaaksesi se valinnasta. Vahvista valinta painamalla &lt;b&gt;ENTER&lt;/b&gt;-näppäintä</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Siirrä:&lt;/b&gt; Valitse yksi tai useampi objekti - Pidä &lt;b&gt;%1&lt;/b&gt; painettuna useita valintoja varten, paina &lt;b&gt;ENTER&lt;/b&gt; vahvistaaksesi valinnan</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Siirrä:&lt;/b&gt; Valitse yksi tai useampi objekti – Napsauta valittua objektia poistaaksesi se valinnasta. Vahvista valinta painamalla &lt;b&gt;ENTER&lt;/b&gt;-näppäintä</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7160,6 +7375,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Kriittinen virhe!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>AAMA DXF &apos;%1&apos; -tiedostoa ei voi viedä: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Tulostusvirhe</translation>
     </message>
@@ -7655,6 +7874,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Hakit </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation>Aseta taitteelle </translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Palan nimi:</translation>
     </message>
@@ -7995,6 +8218,46 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Risteys</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation>Taiteviiva</translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation>Ensimmäinen piste taitteella. Taiteviiva kulkee myötäpäivään ensimmäisestä viimeiseen pisteeseen.</translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation>Aloituspiste:</translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation>Taiteviivan viimeinen piste</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Viiva</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation>Etäisyys taiteviivan ja nuoliviivan välillä. Joka määrittää tunnisteen koon.</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Nuoli</translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation>Nuolenkärjen pituus, kärjestä pohjaan. Viivan paksuus rajoittaa tätä.</translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation>Nuolenkärki leveys nuolen pohjassa</translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation>Etäisyys nuolenkärkien välillä taiteviivalla</translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometria</translation>
     </message>
@@ -8045,6 +8308,18 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>VExternal</source>
         <translation>VUlkoinen</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation>Aseta taitteelle</translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation>Alkaa</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Loppu</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8111,6 +8386,22 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Muokkaa saumanvaran leveyttä jälkeen</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation>Käyrät tai kaaret eivät voi esiintyä Aseta taiteelle alku- ja loppu pisteiden välillä, kulkien myötäpäivään. Valitse eri alku- ja loppupisteet.</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation>Aseta taitteelle tarvitsee vain pisteet viivalla, kulkien myötäpäivään alkupisteestä loppupisteeseen!</translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation>Muokkaa nuolen pituutta</translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation>Muokkaa nuolen leveyttä</translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Langansuunta</translation>
     </message>
@@ -8133,6 +8424,14 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Jokaisen polun pisteen on oltava yksilöllinen!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation>Aseta taiteelle tarvitsee eri alku- ja loppupisteen!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation>Aseta taitteelle tarvitsee yhden alku- ja loppupisteen!</translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8274,6 +8573,14 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Nykyinen saumanvara</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>%1 kopio</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 kopio %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>siirrä kaavapalan tunniste</translation>
     </message>
@@ -8308,6 +8615,18 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>kierrä langansuuntaviivaa</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Saumalinja</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Leikkauslinja</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Pala:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8352,6 +8671,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Näytä palan tunniste</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Kopio</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8436,6 +8759,14 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Päivitä solmun kulma</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Monista kaavapala</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(saumanvara sisältyy)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8534,6 +8865,73 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Vinottain ristiin</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Kaavapalan tiedot</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Kopioi taulukko leikepöydälle taulukkolaskentaohjelmaan liittämistä varten</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Vie taulukko CSV-tiedostona</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Saumalinja</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Leikkauslinja</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Palan ympärysmitta </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nimi</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Kirjain</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Määrä</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Saumanvara (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Leikkaa taitteelta</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Sisäänrakennettu</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ei mitään</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>kappaletta</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Vie CSV-tiedostoon</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Pilkuilla erotetut arvot</translation>
     </message>
 </context>
 <context>
@@ -9181,6 +9579,14 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Käytä aina nykyistä kynää</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Toimintotyökalut</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Käytä CTRL-näppäintä usean kohteen valitsemiseen</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Valintaikkunat</translation>
     </message>
@@ -9413,6 +9819,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Leikkaukset</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation>Aseta taitteelle</translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10917,6 +11327,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Vie palat</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Kaavapalan tiedot</translation>
     </message>
     <message>
         <source>Layout</source>

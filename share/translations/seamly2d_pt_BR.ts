@@ -1689,6 +1689,22 @@ p, li { white-space: pre-wrap; }
         <translation>Seleção</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometria</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Comprimento:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Ângulo:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Atributos</translation>
     </message>
@@ -2886,6 +2902,14 @@ p, li { white-space: pre-wrap; }
         <translation>Ponto mais à direita</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>por comprimento</translation>
     </message>
@@ -3492,6 +3516,27 @@ Tente desfazer a última operação ou corrigir a fórmula quebrada.</translatio
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Salvar mensagem de erro</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Arquivos de texto</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Não é possível salvar o arquivo %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3599,6 +3644,10 @@ Tente desfazer a última operação ou corrigir a fórmula quebrada.</translatio
     <message>
         <source>%1 already exists.</source>
         <translation>%1 já existe.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3733,6 +3782,13 @@ Tente desfazer a última operação ou corrigir a fórmula quebrada.</translatio
     <message>
         <source>Description:</source>
         <translation>Descrição:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5253,7 +5309,7 @@ O programa é fornecido NO ESTADO EM QUE SE ENCONTRA, SEM QUALQUER GARANTIA DE Q
     <message>
         <source>None</source>
         <comment>Printer</comment>
-        <translation>Nenhuma</translation>
+        <translation>Nenhum</translation>
     </message>
     <message>
         <source>Text</source>
@@ -5313,6 +5369,125 @@ O programa é fornecido NO ESTADO EM QUE SE ENCONTRA, SEM QUALQUER GARANTIA DE Q
     <message>
         <source>Dash Dot Dot</source>
         <translation>Traço Ponto Ponto</translation>
+    </message>
+</context>
+<context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Visualizador de Logs do Aplicativo</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nome do arquivo</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data de modificação</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copiar para a Área de Transferência</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Salvar log</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Excluir Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Excluir todos os logs antigos</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Abrir Pasta de Logs</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sessão Atual</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Último Dia (24 Horas)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Últimos 2 Dias</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Todos os Arquivos de Log</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Não foi possível abrir o arquivo: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Excluir Arquivo de Log</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Tem certeza de que deseja mover &apos;%1&apos; para a lixeira?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Não foi possível mover &apos;%1&apos; para a lixeira. Ele pode estar bloqueado pela sessão ativa.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nenhum log antigo</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Não há arquivos de log inativos para excluir.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Tem certeza de que deseja mover %n arquivo de log antigo para a lixeira?</numerusform>
+            <numerusform>Tem certeza de que deseja mover %n arquivos de log antigos para a lixeira?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Exclusão incompleta</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Não foi possível mover %n arquivo de log para a lixeira. Ele pode estar bloqueado por outra sessão em execução.</numerusform>
+            <numerusform>Não foi possível mover %n arquivos de log para a lixeira. Eles podem estar bloqueados por outra sessão em execução.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salvar arquivo de log</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Arquivos de log (*.log);;Arquivos de texto (*.txt);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Falha ao salvar</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Não foi possível salvar o arquivo de log em &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Falha ao Excluir</translation>
     </message>
 </context>
 <context>
@@ -5586,6 +5761,10 @@ Deseja salvar suas alterações?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Não foi possível sincronizar as medições.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informações da peça do molde</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6060,6 +6239,10 @@ Deseja salvar suas alterações?</translation>
         <translation>Ferramentas para inserir ou modificar imagens.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Informações da peça do molde (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Medições finais</translation>
     </message>
@@ -6248,6 +6431,10 @@ Deseja salvar suas alterações?</translation>
         <translation>Exportar peças</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Informações da peça do molde...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Ferramentas de detalhe</translation>
     </message>
@@ -6344,6 +6531,18 @@ Deseja salvar suas alterações?</translation>
         <translation>Exibir informações do documento</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplicar parte do molde</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Duplicar a parte do molde selecionada</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Visualizador de Arquivos de Log</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>O arquivo de medições não inclui todas as medidas necessárias.</translation>
     </message>
@@ -6356,16 +6555,32 @@ Deseja salvar suas alterações?</translation>
         <translation>&lt;b&gt;Ferramenta::Operações - Rotação:&lt;/b&gt; Selecione um ou mais objetos - segure &lt;b&gt;%1&lt;/b&gt; para seleção múltipla, pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Ferramenta::Operações - Rotação:&lt;/b&gt; Selecione um ou mais objetos – clique em um objeto selecionado para desmarcá-lo; pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Ferramenta::Operações - Espelhar por linha:&lt;/b&gt; Selecione um ou mais objetos - segure &lt;b&gt;%1&lt;/b&gt; para seleção múltipla, pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Ferramenta::Operações - Espelhar por linha:&lt;/b&gt; Selecione um ou mais objetos – clique em um objeto selecionado para desmarcá-lo; pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Ferramenta::Operações - Espelhar por eixo:&lt;/b&gt; Selecione um ou mais objetos - segure &lt;b&gt;%1&lt;/b&gt; para seleção múltipla, pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Ferramenta::Operações - Espelhar por eixo:&lt;/b&gt; Selecione um ou mais objetos – clique em um objeto selecionado para desmarcá-lo; pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Ferramenta::Operações - Mover:&lt;/b&gt; Selecione um ou mais objetos - segure &lt;b&gt;%1&lt;/b&gt; para seleção múltipla, pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Ferramenta::Operações - Mover:&lt;/b&gt; Selecione um ou mais objetos – clique em um objeto selecionado para desmarcá-lo; pressione &lt;b&gt;ENTER&lt;/b&gt; para confirmar a seleção</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7145,6 +7360,10 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Erro crítico!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Não é possível exportar AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Erro de impressão</translation>
     </message>
@@ -7640,6 +7859,10 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Entalhes </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Nome da peça:</translation>
     </message>
@@ -7980,6 +8203,46 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Interseção</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Linha</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometria</translation>
     </message>
@@ -8030,6 +8293,18 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>VExternal</source>
         <translation>VExterno</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Fim</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8096,6 +8371,22 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Editar largura da margem de costura após</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Linha do fio</translation>
     </message>
@@ -8118,6 +8409,14 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Cada ponto no caminho deve ser único!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8260,6 +8559,14 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Margem de costura atual</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>Cópia de %1</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>Cópia de %1 %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>mover etiqueta da peça do molde</translation>
     </message>
@@ -8294,6 +8601,18 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>Girar linha de grão</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Linha de costura</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Linha de corte</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Peça:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8338,6 +8657,10 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Mostrar rótulo da peça</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplicar</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8422,6 +8745,14 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Atualizar ângulo do nó</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplicar parte do molde</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(margem de costura incluída)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8520,6 +8851,73 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Cruz diagonal</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informações da peça do molde</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Copiar a tabela para a área de transferência para colar em uma planilha</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Exportar a tabela como um arquivo CSV</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Linha de costura</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Linha de corte</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Comprimento ao redor da peça </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Carta</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Quantidade</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Margem de costura (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Cortar na dobra</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Integrado</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>peças</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Exportar para CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Valores separados por vírgula</translation>
     </message>
 </context>
 <context>
@@ -9167,6 +9565,14 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Usar sempre a caneta atual</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Ferramentas de operações</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Use CTRL para seleção de múltiplos objetos</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Diálogos</translation>
     </message>
@@ -9403,6 +9809,10 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Recortes</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10869,6 +11279,10 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Exportar peças</translation>
     </message>
     <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informações da peça do molde</translation>
+    </message>
+    <message>
         <source>Layout</source>
         <translation>Layout</translation>
     </message>
@@ -12226,7 +12640,7 @@ carregar no SeamlyME como de costume.
     </message>
     <message>
         <source>Charcoal</source>
-        <translation>Antracite</translation>
+        <translation>Carvão</translation>
     </message>
     <message>
         <source>Graphite</source>

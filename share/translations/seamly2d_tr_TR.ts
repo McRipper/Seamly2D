@@ -1704,6 +1704,22 @@ p, li { boşluk: ön sarma; }
         <translation>Seçim</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometri</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Uzunluk:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Değer</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Açı:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Özellikler</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { boşluk: ön sarma; }
         <translation>En sağdaki nokta</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>uzunluğa göre</translation>
     </message>
@@ -3507,6 +3531,27 @@ Lütfen son işlemi geri almayı veya bozuk formülü düzeltmeyi deneyin.</tran
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Hata mesajını kaydet</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Metin dosyaları</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>%1 dosyası kaydedilemiyor.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3614,6 +3659,10 @@ Lütfen son işlemi geri almayı veya bozuk formülü düzeltmeyi deneyin.</tran
     <message>
         <source>%1 already exists.</source>
         <translation>%1 zaten var.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Değiştirmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3748,6 +3797,13 @@ Lütfen son işlemi geri almayı veya bozuk formülü düzeltmeyi deneyin.</tran
     <message>
         <source>Description:</source>
         <translation>Açıklama:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5331,6 +5387,125 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Uygulama Günlüğü Görüntüleyici</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Dosya Adı</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Değiştirilme Tarihi</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Panoya Kopyala</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Günlüğü Kaydet</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Günlüğü Sil</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Tüm Eski Günlükleri Sil</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Günlük Klasörünü Aç</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Geçerli Oturum</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Son Gün (24 Saat)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Son 2 Gün</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Tüm Günlük Dosyaları</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Dosya açılamıyor: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Günlük Dosyasını Sil</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>&apos;%1&apos; dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>&apos;%1&apos; çöp kutusuna taşınamadı. Etkin oturum tarafından kilitlenmiş olabilir.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Eski Günlük Yok</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Silinecek etkin olmayan günlük dosyası yok.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
+            <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Silme Tamamlanamadı</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilir.</numerusform>
+            <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilirler.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Günlük Dosyasını Kaydet</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Günlük Dosyaları (*.log);;Metin Dosyaları (*.txt);;Tüm Dosyalar (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Kaydetme Başarısız</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Günlük dosyası &apos;%1&apos; konumuna kaydedilemedi:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Silme Başarısız</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5601,6 +5776,10 @@ Do you want to save your changes?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Ölçümler senkronize edilemedi.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Kalıp Parçası Bilgisi</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6075,6 +6254,10 @@ Do you want to save your changes?</translation>
         <translation>Resimleri ekleme veya değiştirme araçları.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Kalıp Parçası Bilgisi (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Son ölçümler</translation>
     </message>
@@ -6263,6 +6446,10 @@ Do you want to save your changes?</translation>
         <translation>Parçaları Dışa Aktar</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Kalıp Parçası Bilgisi...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Ayrıntı araçları</translation>
     </message>
@@ -6359,6 +6546,18 @@ Do you want to save your changes?</translation>
         <translation>Belge Bilgilerini Görüntüle</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Kalıp Parçasını Çoğalt</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Seçili kalıp parçasını çoğalt</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Günlük Dosyası Görüntüleyici</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>Ölçüm dosyası gerekli tüm ölçümleri içermiyor.</translation>
     </message>
@@ -6371,16 +6570,32 @@ Do you want to save your changes?</translation>
         <translation>&lt;b&gt;Araç::İşlemler - Döndürme:&lt;/b&gt; Bir veya daha fazla nesne seçin - Çoklu seçim için &lt;b&gt;%1&lt;/b&gt;&apos;i basılı tutun, seçimi onaylamak için &lt;b&gt;ENTER&lt;/b&gt;&apos;a basın</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Araç::İşlemler - Döndürme:&lt;/b&gt;Selectați unul sau mai multe obiecte – faceți clic pe un obiect selectat pentru a-l deselecta; apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Araç::İşlemler - Satır Satır Yansıtma:&lt;/b&gt; Bir veya daha fazla nesne seçin - Çoklu seçim için &lt;b&gt;%1&lt;/b&gt;&apos;i basılı tutun, seçimi onaylamak için &lt;b&gt;ENTER&lt;/b&gt;&apos;a basın</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Araç::İşlemler - Satır Satır Yansıtma:&lt;/b&gt;Selectați unul sau mai multe obiecte – faceți clic pe un obiect selectat pentru a-l deselecta; apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Araç::İşlemler - Eksenle Aynalama:&lt;/b&gt; Bir veya daha fazla nesne seçin - Çoklu seçim için &lt;b&gt;%1&lt;/b&gt;&apos;i basılı tutun, seçimi onaylamak için &lt;b&gt;ENTER&lt;/b&gt;&apos;a basın</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Araç::İşlemler - Eksenle Aynalama:&lt;/b&gt;Selectați unul sau mai multe obiecte – faceți clic pe un obiect selectat pentru a-l deselecta; apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Araç::İşlemler - Taşı:&lt;/b&gt; Bir veya daha fazla nesneyi seçin - Çoklu seçim için &lt;b&gt;%1&lt;/b&gt;&apos;i basılı tutun, seçimi onaylamak için &lt;b&gt;ENTER&lt;/b&gt;&apos;a basın</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Araç::İşlemler - Taşı:&lt;/b&gt;Selectați unul sau mai multe obiecte – faceți clic pe un obiect selectat pentru a-l deselecta; apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7160,6 +7375,10 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Kritik hata!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>AAMA DXF &apos;%1&apos; dışa aktarılamıyor: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Yazdırma hatası</translation>
     </message>
@@ -7655,6 +7874,10 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Çentikler </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Parça adı:</translation>
     </message>
@@ -7995,6 +8218,46 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Kavşak</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Çizgi</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometri</translation>
     </message>
@@ -8045,6 +8308,18 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>VExternal</source>
         <translation>VHarici</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Bitiş</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8111,6 +8386,22 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Dikiş payı genişliğini düzenle</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Tahıl Hattı</translation>
     </message>
@@ -8133,6 +8424,14 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Yoldaki her nokta benzersiz olmalıdır!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8274,6 +8573,14 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Mevcut dikiş payı</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>%1 kopya</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 kopya %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>desen parçası etiketini taşı</translation>
     </message>
@@ -8308,6 +8615,18 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>tahıl çizgisini döndür</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Dikiş Hattı</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Kesim Hattı</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Parça:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8352,6 +8671,10 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Parça etiketini göster</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Çoğalt</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8436,6 +8759,14 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Düğüm Açısını Güncelle</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Kalıp Parçasını Çoğalt</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(dikiş payı dahil)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8534,6 +8865,73 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Çapraz Haç</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Kalıp Parçası Bilgisi</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Elektronik tabloya yapıştırmak için tabloyu panoya kopyala</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Tabloyu CSV dosyası olarak dışa aktar</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Dikiş Hattı</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Kesim Hattı</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Parçanın çevre uzunluğu </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>İsim</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Mektup</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Miktar</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Dikiş Payı (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Kumaş katından kes</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Yerleşik</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Hiçbiri</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>parça</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>CSV&apos;ye Aktar</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Virgülle Ayrılmış Değerler</translation>
     </message>
 </context>
 <context>
@@ -9181,6 +9579,14 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Her zaman geçerli kalemi kullan</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>İşlem Araçları</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Birden fazla nesne seçimi için CTRL tuşunu kullanın</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Diyaloglar</translation>
     </message>
@@ -9417,6 +9823,10 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Kesikler</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10881,6 +11291,10 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Parçaları Dışa Aktar</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation> Kalıp Parçası Bilgisi</translation>
     </message>
     <message>
         <source>Layout</source>

@@ -1704,6 +1704,22 @@ p, li { spasi: pra-bungkus; }
         <translation>Pilihan</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometri</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Panjang:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Sudut:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Atribut</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { spasi: pra-bungkus; }
         <translation>Titik paling kanan</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>berdasarkan panjang</translation>
     </message>
@@ -3507,6 +3531,27 @@ Silakan coba batalkan operasi terakhir atau perbaiki rumus yang rusak.</translat
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Simpan pesan kesalahan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>File teks</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Tidak dapat menyimpan file %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3614,6 +3659,10 @@ Silakan coba batalkan operasi terakhir atau perbaiki rumus yang rusak.</translat
     <message>
         <source>%1 already exists.</source>
         <translation>%1 sudah ada.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Apakah Anda ingin menggantinya?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3748,6 +3797,13 @@ Silakan coba batalkan operasi terakhir atau perbaiki rumus yang rusak.</translat
     <message>
         <source>Description:</source>
         <translation>Deskripsi:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5331,6 +5387,123 @@ Program ini disediakan SEBAGAIMANA ADANYA TANPA JAMINAN DALAM BENTUK APA PUN, TE
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Penampil Log Aplikasi</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nama File</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Tanggal Diubah</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Salin ke Papan Klip</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Simpan Log</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Hapus Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Hapus Semua Log Lama</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Buka Folder Log</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesi Saat Ini</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Hari Terakhir (24 Jam)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>2 Hari Terakhir</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Semua File Log</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tidak dapat membuka file: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Hapus File Log</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Apakah Anda yakin ingin memindahkan &apos;%1&apos; ke tempat sampah?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Tidak dapat memindahkan &apos;%1&apos; ke tempat sampah. File mungkin sedang dikunci oleh sesi yang aktif.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Tidak Ada Log Lama</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Tidak ada file log tidak aktif untuk dihapus.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Apakah Anda yakin ingin memindahkan %n file log lama ke tempat sampah?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Penghapusan Tidak Lengkap</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Tidak dapat memindahkan %n file log ke tempat sampah. File mungkin sedang dikunci oleh sesi lain yang sedang berjalan.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Simpan File Log</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>File Log (*.log);;File Teks (*.txt);;Semua File (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Gagal Menyimpan</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Tidak dapat menyimpan file log ke &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Gagal Menghapus</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5601,6 +5774,10 @@ Apakah anda ingin menyimpan perubahan anda?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Tidak dapat menyinkronkan pengukuran.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Info Bagian Pola</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6075,6 +6252,10 @@ Apakah anda ingin menyimpan perubahan anda?</translation>
         <translation>Alat untuk memasukkan atau memodifikasi gambar.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Info Bagian Pola (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Pengukuran akhir</translation>
     </message>
@@ -6263,6 +6444,10 @@ Apakah anda ingin menyimpan perubahan anda?</translation>
         <translation>Potongan Ekspor</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Info Bagian Pola...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Alat detail</translation>
     </message>
@@ -6359,6 +6544,18 @@ Apakah anda ingin menyimpan perubahan anda?</translation>
         <translation>Tampilkan Info dokumen</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplikat Bagian Pola</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Duplikat bagian pola yang dipilih</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Penampil File Log</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>File pengukuran tidak menyertakan semua pengukuran yang diperlukan.</translation>
     </message>
@@ -6371,16 +6568,32 @@ Apakah anda ingin menyimpan perubahan anda?</translation>
         <translation>&lt;b&gt;Alat::Operasi - Rotasi:&lt;/b&gt; Pilih satu atau lebih objek - Tahan &lt;b&gt;%1&lt;/b&gt; untuk pilihan ganda, Tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi pilihan</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Alat::Operasi - Rotasi:&lt;/b&gt; Pilih objek (klik lagi untuk membatalkan), lalu tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Pilih satu atau lebih objek - Tahan &lt;b&gt;%1&lt;/b&gt; untuk pilihan ganda, Tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi pilihan</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Pilih objek (klik lagi untuk membatalkan), lalu tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Cermin menurut Sumbu:&lt;/b&gt; Pilih satu atau lebih objek - Tahan &lt;b&gt;%1&lt;/b&gt; untuk pilihan ganda, Tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi pilihan</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Cermin menurut Sumbu:&lt;/b&gt; Pilih objek (klik lagi untuk membatalkan), lalu tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Pindah:&lt;/b&gt; Pilih satu atau lebih objek - Tahan &lt;b&gt;%1&lt;/b&gt; untuk pilihan ganda, Tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi pilihan</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Pindah:&lt;/b&gt; Pilih objek (klik lagi untuk membatalkan), lalu tekan &lt;b&gt;ENTER&lt;/b&gt; untuk mengonfirmasi</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7160,6 +7373,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Kesalahan kritis!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Tidak dapat mengekspor AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Kesalahan cetak</translation>
     </message>
@@ -7655,6 +7872,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Takik </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Nama bagian:</translation>
     </message>
@@ -7995,6 +8216,46 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Persimpangan</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Garis</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometri</translation>
     </message>
@@ -8045,6 +8306,18 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>VExternal</source>
         <translation>VEksternal</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Selesai</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8111,6 +8384,22 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Edit lebar kelonggaran jahitan setelah</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Garis Butir</translation>
     </message>
@@ -8133,6 +8422,14 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Setiap titik di jalur harus unik!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8274,6 +8571,14 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Kelonggaran jahitan saat ini</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>Salinan %1</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>Salinan %1 %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>pindahkan label potongan pola</translation>
     </message>
@@ -8308,6 +8613,18 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>putar garis butiran</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Garis Jahitan</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Garis Potong</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Potongan:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8352,6 +8669,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Tampilkan label bagian</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplikat</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8436,6 +8757,14 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Perbarui Sudut Node</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplikat Bagian Pola</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(kampuh sudah termasuk)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8534,6 +8863,73 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Salib Diagonal</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Info Bagian Pola</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Salin tabel ke papan klip, untuk ditempel ke lembar kerja</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Ekspor tabel sebagai file CSV</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Garis Jahitan</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Garis Potong</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Panjang keliling bagian pola </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nama</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Surat</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Jumlah</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Kampuh (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Potong pada lipatan</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Terpasang di</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Tidak ada</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>bagian</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Ekspor ke CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Nilai yang Dipisahkan Koma</translation>
     </message>
 </context>
 <context>
@@ -9181,6 +9577,14 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Selalu gunakan pena saat ini</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Alat Operasional</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Gunakan CTRL untuk pemilihan beberapa objek</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Dialog</translation>
     </message>
@@ -9417,6 +9821,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Potongan</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10881,6 +11289,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Potongan Ekspor</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Info Bagian Pola</translation>
     </message>
     <message>
         <source>Layout</source>

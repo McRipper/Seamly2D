@@ -1704,6 +1704,22 @@ p, li { white-space: pre-wrap; }
         <translation>Selecție</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometrie</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Lungime:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Valoare</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Unghi:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Atribute</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { white-space: pre-wrap; }
         <translation>Punctul cel mai din dreapta</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>după lungime</translation>
     </message>
@@ -3508,6 +3532,27 @@ Vă rugăm să încercați să anulați ultima operațiune sau să remediați fo
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Salvare mesaj de eroare</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Fișiere text</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Nu se poate salva fișierul %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3615,6 +3660,10 @@ Vă rugăm să încercați să anulați ultima operațiune sau să remediați fo
     <message>
         <source>%1 already exists.</source>
         <translation>%1 există deja.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Doriți să îl înlocuiți?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3749,6 +3798,13 @@ Vă rugăm să încercați să anulați ultima operațiune sau să remediați fo
     <message>
         <source>Description:</source>
         <translation>Descriere:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5332,6 +5388,127 @@ Programul este furnizat CA ATARE, FĂRĂ NICIUN FEL DE GARANȚIE, INCLUSIV GARAN
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Vizualizator jurnal aplicație</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nume fișier</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data modificării</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copiere în clipboard</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Salvare jurnal</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Ștergere jurnal</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Șterge toate jurnalele vechi</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Deschidere dosar jurnale</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesiunea curentă</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Ultima zi (24 de ore)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Ultimele 2 zile</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Toate fișierele jurnal</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Nu se poate deschide fișierul: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Ștergere fișier jurnal</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Sigur doriți să mutați &apos;%1&apos; la coșul de gunoi?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Nu s-a putut muta &apos;%1&apos; la coșul de gunoi. Este posibil să fie blocat de sesiunea activă.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Niciun jurnal vechi</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Nu există fișiere jurnal inactive de șters.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Sigur doriți să mutați %n fișier jurnal vechi la coșul de gunoi?</numerusform>
+            <numerusform>Sigur doriți să mutați %n fișiere jurnal vechi la coșul de gunoi?</numerusform>
+            <numerusform>Sigur doriți să mutați %n de fișiere jurnal vechi la coșul de gunoi?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Ștergere incompletă</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Nu s-a putut muta %n fișier jurnal la coșul de gunoi. Este posibil să fie blocat de o altă sesiune care rulează.</numerusform>
+            <numerusform>Nu s-au putut muta %n fișiere jurnal la coșul de gunoi. Este posibil să fie blocate de o altă sesiune care rulează.</numerusform>
+            <numerusform>Nu s-au putut muta %n de fișiere jurnal la coșul de gunoi. Este posibil să fie blocate de o altă sesiune care rulează.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salvare fișier jurnal</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Fișiere jurnal (*.log);;Fișiere text (*.txt);;Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Salvare eșuată</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Nu s-a putut salva fișierul jurnal în &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Ștergere eșuată</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5602,6 +5779,10 @@ Doriți să salvați modificările?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Nu s-au putut sincroniza măsurătorile.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informații piesă tipar</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6076,6 +6257,10 @@ Doriți să salvați modificările?</translation>
         <translation>Instrumente pentru inserarea sau modificarea imaginilor.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Informații piesă tipar (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Măsurători finale</translation>
     </message>
@@ -6264,6 +6449,10 @@ Doriți să salvați modificările?</translation>
         <translation>Exportă piese</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Informații piesă tipar...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Instrumente de detaliu</translation>
     </message>
@@ -6360,6 +6549,18 @@ Doriți să salvați modificările?</translation>
         <translation>Afișează informații despre document</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplicare piesă tipar</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Duplicare piesă tipar selectată</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Vizualizator fișiere jurnal</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>Fișierul de măsurători nu include toate măsurătorile necesare.</translation>
     </message>
@@ -6369,19 +6570,35 @@ Doriți să salvați modificările?</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Rotație:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Rotație:&lt;/b&gt; Selectați unul sau mai multe obiecte – Faceți clic pe un obiect selectat pentru a-l deselecta. Confirmați selecția apăsând tasta &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Tool::Operations - Oglindire după linie:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Oglindire după linie:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Oglindire după linie:&lt;/b&gt; Selectați unul sau mai multe obiecte – Faceți clic pe un obiect selectat pentru a-l deselecta. Confirmați selecția apăsând tasta &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Tool::Operations - Oglindire după axă:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Oglindire după axă:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Oglindire după axă:&lt;/b&gt; Selectați unul sau mai multe obiecte – Faceți clic pe un obiect selectat pentru a-l deselecta. Confirmați selecția apăsând tasta &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Mutare:&lt;/b&gt; Selectați unul sau mai multe obiecte - Țineți apăsat &lt;b&gt;%1&lt;/b&gt; pentru selecție multiplă, apăsați &lt;b&gt;ENTER&lt;/b&gt; pentru a confirma selecția</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Instrument::Operațiuni - Mutare:&lt;/b&gt; Selectați unul sau mai multe obiecte – Faceți clic pe un obiect selectat pentru a-l deselecta. Confirmați selecția apăsând tasta &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7161,6 +7378,10 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Eroare critică!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nu se poate exporta AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Eroare de imprimare</translation>
     </message>
@@ -7656,6 +7877,10 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Crestături </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Nume piesă:</translation>
     </message>
@@ -7996,6 +8221,46 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Intersecție</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Linie</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
@@ -8046,6 +8311,18 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>VExternal</source>
         <translation>VExternal</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Sfârșit</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8112,6 +8389,22 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Modificați lățimea marjei de cusătură după</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Linie de granulație</translation>
     </message>
@@ -8134,6 +8427,14 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Fiecare punct din cale trebuie să fie unic!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8275,6 +8576,14 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Marjă de cusătură curentă</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>Copie %1</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>Copie %1 %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>mutați eticheta piesei de model</translation>
     </message>
@@ -8309,6 +8618,18 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>rotire linie fibrată</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Linie de cusătură</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Linie de tăiere</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Piesă:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8353,6 +8674,10 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Afișează eticheta piesei</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplicat</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8437,6 +8762,14 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Actualizează unghiul nodului</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Duplicare piesă tipar</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(rezervă de cusătură inclusă)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8535,6 +8868,73 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Cruce diagonală</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informații piesă tipar</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Copiați tabelul în clipboard pentru a-l lipi într-o foaie de calcul</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Exportați tabelul ca fișier CSV</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Linie de cusătură</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Linie de tăiere</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Lungimea conturului piesei </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Număr</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Scrisoare</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Cantitate</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Rezervă de cusătură (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Croire pe îndoitură</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Încorporat</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Niciunul</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>piese</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Exportați în CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Valori separate prin virgulă</translation>
     </message>
 </context>
 <context>
@@ -9182,6 +9582,14 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Folosește întotdeauna stiloul curent</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Instrumente operaționale</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Utilizați CTRL pentru a selecta mai multe obiecte</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Dialoguri</translation>
     </message>
@@ -9418,6 +9826,10 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Decupaje</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10882,6 +11294,10 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Exportă piese</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Informații piesă tipar</translation>
     </message>
     <message>
         <source>Layout</source>

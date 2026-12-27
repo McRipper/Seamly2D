@@ -1704,6 +1704,22 @@ p, li { white-space: pre-wrap; }
         <translation>Επιλογή</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Γεωμετρία</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Μήκος:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Τιμή</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Γωνία:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Χαρακτηριστικά</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { white-space: pre-wrap; }
         <translation>Σημείο στη δεξιά άκρη</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>κατά μήκος</translation>
     </message>
@@ -3509,6 +3533,27 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Αποθήκευση μηνύματος σφάλματος</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Εντάξει</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Αρχεία κειμένου</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Αδυναμία αποθήκευσης του αρχείου %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3616,6 +3661,10 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <message>
         <source>%1 already exists.</source>
         <translation>Το %1 υπάρχει ήδη.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Θέλετε να το αντικαταστήσετε?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3750,6 +3799,13 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <message>
         <source>Description:</source>
         <translation>Περιγραφή:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5333,6 +5389,125 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Προβολή αρχείων καταγραφής εφαρμογής</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Όνομα αρχείου</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Ημερομηνία τροποποίησης</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Αντιγραφή στο πρόχειρο</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Αποθήκευση αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Διαγραφή όλων των παλιών αρχείων καταγραφής</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Άνοιγμα φακέλου καταγραφών</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Τρέχουσα συνεδρία</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Τελευταία ημέρα (24 ώρες)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Τελευταίες 2 ημέρες</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Όλα τα αρχεία καταγραφής</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Αδυναμία ανοίγματος αρχείου: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε το &apos;%1&apos; στον κάδο απορριμμάτων?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Δεν ήταν δυνατή η μετακίνηση του &apos;%1&apos; στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένο από την ενεργή συνεδρία.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Δεν υπάρχουν παλιά αρχεία καταγραφής</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Δεν υπάρχουν ανενεργά αρχεία καταγραφής προς διαγραφή.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιό αρχείο καταγραφής στον κάδο απορριμμάτων?</numerusform>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιά αρχεία καταγραφής στον κάδο απορριμμάτων?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Η διαγραφή δεν ολοκληρώθηκε</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Δεν ήταν δυνατή η μετακίνηση %n αρχείου καταγραφής στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένο από άλλη ενεργή συνεδρία.</numerusform>
+            <numerusform>Δεν ήταν δυνατή η μετακίνηση %n αρχείων καταγραφής στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένα από άλλη ενεργή συνεδρία.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Αποθήκευση αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Αρχεία καταγραφής (*.log);;Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Η αποθήκευση απέτυχε</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση του αρχείου καταγραφής στο &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Η διαγραφή απέτυχε</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5603,6 +5778,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Δεν ήταν δυνατός ο συγχρονισμός των μετρήσεων.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Πληροφορίες κομματιού πατρόν</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6077,6 +6256,10 @@ Do you want to save your changes?</source>
         <translation>Εργαλεία για την εισαγωγή ή την τροποποίηση εικόνων.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Πληροφορίες κομματιού πατρόν (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Τελικές μετρήσεις</translation>
     </message>
@@ -6265,6 +6448,10 @@ Do you want to save your changes?</source>
         <translation>Εξαγωγή τεμαχίων</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Πληροφορίες κομματιού πατρόν...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Εργαλεία λεπτομερειών</translation>
     </message>
@@ -6361,6 +6548,18 @@ Do you want to save your changes?</source>
         <translation>Εμφάνιση πληροφοριών εγγράφου</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Αντιγραφή κομματιού πατρόν</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Αντιγραφή επιλεγμένου κομματιού πατρόν</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Προβολή αρχείων καταγραφής</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>Το αρχείο μετρήσεων δεν περιλαμβάνει όλες τις απαιτούμενες μετρήσεις.</translation>
     </message>
@@ -6373,16 +6572,32 @@ Do you want to save your changes?</source>
         <translation>&lt;b&gt;Tool::Operations - Περιστροφή:&lt;/b&gt; Επιλέξτε ένα ή περισσότερα αντικείμενα - Κρατήστε πατημένο το &lt;b&gt;%1&lt;/b&gt; για πολλαπλή επιλογή, πατήστε &lt;b&gt;ENTER&lt;/b&gt; για επιβεβαίωση της επιλογής</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Περιστροφή:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Επιλέξτε ένα ή περισσότερα αντικείμενα - Κρατήστε πατημένο το &lt;b&gt;%1&lt;/b&gt; για πολλαπλή επιλογή, πατήστε &lt;b&gt;ENTER&lt;/b&gt; για επιβεβαίωση της επιλογής</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Επιλέξτε ένα ή περισσότερα αντικείμενα - Κρατήστε πατημένο το &lt;b&gt;%1&lt;/b&gt; για πολλαπλή επιλογή, πατήστε &lt;b&gt;ENTER&lt;/b&gt; για επιβεβαίωση της επιλογής</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Tool::Operations - Μετακίνηση:&lt;/b&gt; Επιλογή ενός ή περισσότερων αντικειμένων - Κρατήστε πατημένο το &lt;b&gt;%1&lt;/b&gt; για πολλαπλή επιλογή, Πατήστε &lt;b&gt;ENTER&lt;/b&gt; για επιβεβαίωση της επιλογής</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Μετακίνηση:&lt;/b&gt; Vyberte jeden nebo více objektů – Kliknutím na vybraný objekt jej z výběru odeberete. Výběr potvrďte stisknutím klávesy &lt;b&gt;ENTER&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7162,6 +7377,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Κρίσιμο σφάλμα!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Αδυναμία εξαγωγής AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Σφάλμα εκτύπωσης</translation>
     </message>
@@ -7657,6 +7876,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Εγκοπές </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Όνομα κομματιού:</translation>
     </message>
@@ -7997,6 +8220,46 @@ Press enter to temporarily add it to the list.</source>
         <translation>Διατομή</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Γραμμή</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Γεωμετρία</translation>
     </message>
@@ -8047,6 +8310,18 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>VExternal</source>
         <translation>Εξωτερικό</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Τέλος</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8113,6 +8388,22 @@ Press enter to temporarily add it to the list.</source>
         <translation>Επεξεργασία πλάτους περιθωρίου ραφής μετά</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Γραμμή κόκκων</translation>
     </message>
@@ -8135,6 +8426,14 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Κάθε σημείο στο μονοπάτι πρέπει να είναι μοναδικό!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8276,6 +8575,14 @@ Press enter to temporarily add it to the list.</source>
         <translation>Τρέχων περιθώριο ραφής</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>%1 αντίγραφο</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 αντίγραφο %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>μετακίνηση ετικέτας κομματιού πατρόν</translation>
     </message>
@@ -8310,6 +8617,18 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>rotate grainline</source>
         <translation>περιστροφή γραμμής ίσιου</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Γραμμή ραφής</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Γραμμή κοπής</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Κομμάτι:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8354,6 +8673,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Show Piece Label</source>
         <translation>Εμφάνιση ετικέτας κομματιού</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Διπλότυπο</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8438,6 +8761,14 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Update Node Angle</source>
         <translation>Ενημέρωση γωνίας κόμβου</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Αντιγραφή κομματιού πατρόν</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(με ενσωματωμένο περιθώριο ραφής)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8536,6 +8867,73 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Diagonal Cross</source>
         <translation>Διαγώνιος Σταυρός</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Πληροφορίες κομματιού πατρόν</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Αντιγραφή του πίνακα στο πρόχειρο, για επικόλληση σε υπολογιστικό φύλλο</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Εξαγωγή του πίνακα ως αρχείο CSV</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Γραμμή ραφής</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Γραμμή κοπής</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Μήκος περιμέτρου του κομματιού </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Όνομα</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Επιστολή</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Ποσότητα</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Περιθώριο ραφής (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Κοπή στη δίπλωση</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Ενσωματωμένο</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Κανένα</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>κομμάτια</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Εξαγωγή σε CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Τιμές διαχωρισμένες με κόμμα</translation>
     </message>
 </context>
 <context>
@@ -9183,6 +9581,14 @@ Press enter to temporarily add it to the list.</source>
         <translation>Να χρησιμοποιείτε πάντα τρέχουσα πένα</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Εργαλεία Λειτουργιών</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Χρησιμοποιήστε το πλήκτρο CTRL για επιλογή πολλαπλών αντικειμένων</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Διάλογοι</translation>
     </message>
@@ -9419,6 +9825,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Cutouts</source>
         <translation>Κοψίματα</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10883,6 +11293,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Export Pieces</source>
         <translation>Εξαγωγή τεμαχίων</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Πληροφορίες κομματιού πατρόν</translation>
     </message>
     <message>
         <source>Layout</source>

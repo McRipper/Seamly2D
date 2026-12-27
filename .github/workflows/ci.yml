@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '30 1 * * MON'
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish the release after CI passes
+        type: boolean
+        default: false
   push:
     branches:
     - develop
@@ -203,6 +208,8 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'weblate'
     name: 'Windows Build'
     runs-on: windows-2022
+    permissions:
+      contents: read
     needs: version
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
@@ -212,11 +219,11 @@ jobs:
           - msvc-arch: x64
             qt-arch: win64_msvc2022_64
             qmake: qmake
-            release-file: Seamly2D-windows.zip
+            release-file: seamly2d-windows-x64-installer.exe
           - msvc-arch: amd64_arm64
             qt-arch: win64_msvc2022_arm64_cross_compiled
             qmake: host-qmake
-            release-file: Seamly2D-win-arm64.zip
+            release-file: seamly2d-win-arm64-installer.exe
 
     steps:
       - name: Checkout code
@@ -292,81 +299,44 @@ jobs:
               assert json.loads(result.stdout)['id'] == 'utf8-è', result.stdout
               assert result.stderr == '', result.stderr
 
-      - name: install NSIS
-        run: choco install nsis -y
-
-      - name: create seamly2d-installer.exe
-        # copy seamly2d and seamlyme directory trees prepared by windeployqt and create installer
-        # uses parameters in seamly2d-installer.nsi to create the installer exe
+      - name: Stage Windows build files
         run: |
-          mkdir windows-build
+          New-Item -ItemType Directory -Path windows-build
           Copy-Item -Path 'src\app\seamly2d\bin\*' -Destination windows-build -Recurse
           Copy-Item -Path 'src\app\seamlyme\bin\*' -Destination windows-build -Recurse -Force
-          Copy-Item -Path dist\seamly2d-installer.nsi -Destination windows-build
-          cd windows-build
-          & 'C:\Program Files (x86)\NSIS\makensis.exe' seamly2d-installer.nsi
 
-      - name: Authenticate to Google Cloud (for signing)
-        uses: google-github-actions/auth@v3
-        env:
-          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
-        with:
-          credentials_json: ${{ secrets.SEAMLY_SIGNING_SA_KEY }}
-          project_id: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-
-      - name: Setup Google Cloud CLI (for signing)
-        uses: google-github-actions/setup-gcloud@v3
-        env:
-          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
-
-      - name: Set up Java (for signing)
-        uses: actions/setup-java@v5
-        with:
-          java-version: 17
-          distribution: 'temurin'
-
-      - name: Sign executables
-        env:
-          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
-        shell: bash
-        run: |
-          java -jar .github/workflows/signing/jsign.jar \
-          --storetype GOOGLECLOUD \
-          --storepass "$(gcloud auth print-access-token)" \
-          --keystore "projects/${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}/locations/${{ secrets.SEAMLY_SIGNING_LOCATION }}/keyRings/${{ secrets.SEAMLY_SIGNING_KEYRING_NAME }}" \
-          --alias "${{ secrets.SEAMLY_SIGNING_KEY_NAME }}" \
-          --certfile .github/workflows/signing/codesign-chain.pem \
-          --tsaurl http://timestamp.sectigo.com \
-          windows-build/Seamly2D-installer.exe
-
-      - name: Print installer signature
-        run: |
-          Get-AuthenticodeSignature windows-build\Seamly2D-installer.exe
-
-      - name: pack installer file into .zip
-        run: |
-          cd windows-build
-          C:\"Program Files"\7-Zip\7z.exe a ${{ matrix.release-file }} Seamly2D-installer.exe
-
-      - name: Upload windows artifacts
+      - name: Upload Windows build files
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.release-file }}
-          path: windows-build/${{ matrix.release-file }}
+          name: windows-stage-${{ matrix.release-file }}
+          path: windows-build/
           if-no-files-found: error
+
+  windows-test-package:
+    if: ${{ !(github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) }}
+    needs: windows
+    permissions:
+      contents: read
+    uses: ./.github/workflows/package-windows.yml
+    with:
+      use-azure: false
+
+  windows-sign:
+    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: windows
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/package-windows.yml
+    with:
+      use-azure: true
 
   publish:
     permissions:
       contents: write
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == 'develop'
+    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true'))
     runs-on: ubuntu-latest
-    needs: [version, linux, macos, windows]
+    needs: [version, linux, macos, windows-sign]
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
 
@@ -379,10 +349,10 @@ jobs:
           name: Seamly2D-macos.zip
       - uses: actions/download-artifact@v8
         with:
-          name: Seamly2D-windows.zip
+          name: seamly2d-windows-x64-installer.exe
       - uses: actions/download-artifact@v8
         with:
-          name: Seamly2D-win-arm64.zip
+          name: seamly2d-win-arm64-installer.exe
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION_NUMBER }}
@@ -393,24 +363,44 @@ jobs:
           files: |
             Seamly2D-x86_64.AppImage
             Seamly2D-macos.zip
-            Seamly2D-windows.zip
-            Seamly2D-win-arm64.zip
+            seamly2d-windows-x64-installer.exe
+            seamly2d-win-arm64-installer.exe
 
   document:
     permissions:
       contents: write
-    # Deploy Doxygen documentation for scheduled releases (schedule) and manual releases (workflow_dispatch) and pre-releases (push)
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    # Deploy documentation for releases and pre-releases.
+    if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true' && github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
 
     steps:
-      - name: Doxygen GitHub Pages Deploy Action
-        uses: DenverCoder1/doxygen-github-pages-action@a5ce84b4f3636592e0c101064b66136851c1605b
+      # Replaces DenverCoder1/doxygen-github-pages-action (not maintained, calls deprecated checkout@v4)
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+
+      - name: Install Doxygen
+        env:
+          DOXYGEN_VERSION: "1.9.6"
+        run: |
+          wget -q "https://github.com/doxygen/doxygen/releases/download/Release_${DOXYGEN_VERSION//./_}/doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz"
+          tar -xzf "doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz"
+          sudo mv "doxygen-${DOXYGEN_VERSION}/bin/doxygen" /usr/local/bin/doxygen
+
+      # Doxyfile OUTPUT_DIRECTORY + html must match docs/html.
+      - name: Generate Doxygen documentation
+        run: |
+          doxygen Doxyfile
+          touch docs/html/.nojekyll
+
+      # target-folder must match pages config in https://github.com/FashionFreedom/Seamly2D/settings/pages
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
-          # folder where docs are built, must match OUTPUT_DIRECTORY in Doxyfile + html
           folder: docs/html
-          config_file: Doxyfile
-          # target_folder must match pages config in https://github.com/FashionFreedom/Seamly2D/settings/pages
-          target_folder: docs/
+          target-folder: docs/
+

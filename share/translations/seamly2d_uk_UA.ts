@@ -1704,6 +1704,22 @@ p, li { white-space: pre-wrap; }
         <translation>Вибір</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Геометрія</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Довжина:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Значення</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Кут:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Атрибути</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { white-space: pre-wrap; }
         <translation>Сама права точка</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>за довжиною</translation>
     </message>
@@ -3507,6 +3531,27 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Зберегти повідомлення про помилку</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Гаразд</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Текстові файли</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Не вдається зберегти файл %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3636,6 +3681,10 @@ Please try to undo the latest operation or fix the broken formula.</source>
         <translation>%1 вже існує.</translation>
     </message>
     <message>
+        <source>Do you want to replace it?</source>
+        <translation>Хочете замінити його?</translation>
+    </message>
+    <message>
         <source>%1 files with basename %2 already exist.</source>
         <translation>%1 файлів з базовою назвою %2 вже існує.</translation>
     </message>
@@ -3748,6 +3797,13 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <message>
         <source>Description:</source>
         <translation>Опис:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4500,7 +4556,7 @@ Do you want to download it?</source>
     </message>
     <message>
         <source>None</source>
-        <translation>Жоден</translation>
+        <translation>Жодного</translation>
     </message>
     <message>
         <source>Slit</source>
@@ -5329,6 +5385,127 @@ Seamly2D — це безкоштовне програмне забезпечен
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Переглядач журналу програми</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Ім&apos;я файлу</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Дата зміни</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Копіювати в буфер обміну</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Зберегти журнал</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Видалити журнал</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Видалити всі старі журнали</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Відкрити теку журналів</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Поточний сеанс</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Останній день (24 години)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Останні 2 дні</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Усі файли журналів</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Не вдається відкрити файл: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Видалити файл журналу</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Ви впевнені, що хочете перемістити &apos;%1&apos; до кошика?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Не вдалося перемістити &apos;%1&apos; до кошика. Можливо, файл заблоковано активним сеансом.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Немає старих журналів</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Немає неактивних файлів журналу для видалення.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Ви впевнені, що хочете перемістити %n старий файл журналу до кошика?</numerusform>
+            <numerusform>Ви впевнені, що хочете перемістити %n старі файли журналу до кошика?</numerusform>
+            <numerusform>Ви впевнені, що хочете перемістити %n старих файлів журналу до кошика?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Видалення не завершено</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Не вдалося перемістити %n файл журналу до кошика. Можливо, його заблоковано іншим запущеним сеансом.</numerusform>
+            <numerusform>Не вдалося перемістити %n файли журналу до кошика. Можливо, їх заблоковано іншим запущеним сеансом.</numerusform>
+            <numerusform>Не вдалося перемістити %n файлів журналу до кошика. Можливо, їх заблоковано іншим запущеним сеансом.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Зберегти файл журналу</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Файли журналів (*.log);;Текстові файли (*.txt);;Усі файли (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Помилка збереження</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Не вдалося зберегти файл журналу до &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Помилка видалення</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5606,6 +5783,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Object:</source>
         <translation>Об&apos;єкт:</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Інформація про деталь викрійки</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6112,6 +6293,10 @@ Do you want to save your changes?</source>
         <translation>Інструменти для вставки або редагування зображень.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Інформація про деталь викрійки (P, I)</translation>
+    </message>
+    <message>
         <source>Arc - Elliptical</source>
         <translation>Дуга - еліптична</translation>
     </message>
@@ -6304,6 +6489,10 @@ Do you want to save your changes?</source>
         <translation>Експорт частин</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Інформація про деталь викрійки...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Інструменти для обробки деталей</translation>
     </message>
@@ -6400,6 +6589,18 @@ Do you want to save your changes?</source>
         <translation>Відобразити інформацію про документ</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Дублювати деталь викрійки</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Дублювати вибрану деталь викрійки</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Переглядач файлів журналів</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>«Файл вимірювань не містить усіх необхідних вимірювань».</translation>
     </message>
@@ -6412,16 +6613,32 @@ Do you want to save your changes?</source>
         <translation>&lt;b&gt;Інструмент::Операції - Обертання:&lt;/b&gt; Виберіть один або декілька об&apos;єктів - Утримуйте &lt;b&gt;%1&lt;/b&gt; для множинного вибору, натисніть &lt;b&gt;ENTER&lt;/b&gt; для підтвердження вибору</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Інструмент::Операції - Обертання:&lt;/b&gt; Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення по лінії:&lt;/b&gt; Виберіть один або кілька об&apos;єктів - Утримуйте &lt;b&gt;%1&lt;/b&gt; для множинного вибору, натисніть &lt;b&gt;ENTER&lt;/b&gt; для підтвердження вибору</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення по лінії:&lt;/b&gt; Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення за віссю:&lt;/b&gt; Виберіть один або декілька об&apos;єктів - Утримуйте &lt;b&gt;%1&lt;/b&gt; для множинного вибору, натисніть &lt;b&gt;ENTER&lt;/b&gt; для підтвердження вибору</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення за віссю:&lt;/b&gt;  Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Інструмент::Операції - Переміщення:&lt;/b&gt; Виберіть один або декілька об&apos;єктів - Утримуйте &lt;b&gt;%1&lt;/b&gt; для множинного вибору, натисніть &lt;b&gt;ENTER&lt;/b&gt; для підтвердження вибору</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Інструмент::Операції - Переміщення:&lt;/b&gt; Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7157,6 +7374,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Критична помилка!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Не вдається експортувати AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Помилка друку</translation>
     </message>
@@ -7652,6 +7873,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Насічки </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Назва елемента:</translation>
     </message>
@@ -7717,7 +7942,7 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>None</source>
-        <translation>Жоден</translation>
+        <translation>Жодного</translation>
     </message>
     <message>
         <source>1-Way</source>
@@ -7992,6 +8217,46 @@ Press enter to temporarily add it to the list.</source>
         <translation>Перетин</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Лінія</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Геометрія</translation>
     </message>
@@ -8046,6 +8311,18 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Remove Notch</source>
         <translation>Видалити виїмку</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Кінець</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8116,6 +8393,22 @@ Press enter to temporarily add it to the list.</source>
         <translation>Редагувати ширину прибавки на шви після</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Нитка основи</translation>
     </message>
@@ -8162,6 +8455,14 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Кожна точка в контурі повинна бути унікальною!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8271,6 +8572,14 @@ Press enter to temporarily add it to the list.</source>
         <translation>Поточна прибавка на шви</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>%1 — копія</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 — копія %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>пере Публикуй мітку деталі</translation>
     </message>
@@ -8305,6 +8614,18 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>rotate grainline</source>
         <translation>обернути нитку основи</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Лінія шва</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Лінія розрізу</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Деталі:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8349,6 +8670,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Show Piece Label</source>
         <translation>Показати етикетку елемента</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Дублікат</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8433,6 +8758,14 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Update Node Angle</source>
         <translation>Оновити кут вузла</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Дублювати деталь викрійки</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(припуск на шов включено)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8531,6 +8864,73 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Diagonal Cross</source>
         <translation>Діагональний хрест</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Інформація про деталь викрійки</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Скопіювати таблицю до буфера обміну для вставлення в електронну таблицю</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Експортувати таблицю як файл CSV</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Лінія шва</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Лінія розрізу</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Довжина контуру деталі </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ім&apos;я</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Лист</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Кількість</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Припуск на шов (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Кроїти зі згином</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Вбудована</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Жодного</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>деталі</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Експортувати до CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Значення, розділені комами</translation>
     </message>
 </context>
 <context>
@@ -8851,7 +9251,7 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>None</source>
-        <translation>Жоден</translation>
+        <translation>Жодного</translation>
     </message>
     <message>
         <source>Millimeters</source>
@@ -9146,6 +9546,14 @@ Press enter to temporarily add it to the list.</source>
         <translation>Формула автоматичного очищення</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Інструменти операцій</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Використовуйте CTRL для вибору кількох об&apos;єктів</translation>
+    </message>
+    <message>
         <source>Zoom</source>
         <translation>Збільшити</translation>
     </message>
@@ -9410,6 +9818,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Cutouts</source>
         <translation>Вирізки</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10878,6 +11290,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Export Pieces</source>
         <translation>Експорт частин</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Інформація про деталь викрійки</translation>
     </message>
     <message>
         <source>Layout</source>
@@ -14812,7 +15228,7 @@ load in SeamlyME as usual.
     <message>
         <source>None</source>
         <comment>System name</comment>
-        <translation>Внутрішня</translation>
+        <translation>Жодного</translation>
     </message>
     <message>
         <source>Seamly2D team</source>

@@ -1704,6 +1704,22 @@ p, li { 空白:预换行； }
         <translation>选择</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>几何学</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>长度:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>价值</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>角度:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>属性</translation>
     </message>
@@ -2901,6 +2917,14 @@ p, li { 空白:预换行； }
         <translation>最右边的点</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>按长度</translation>
     </message>
@@ -3507,6 +3531,27 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>保存错误消息</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>文本文件</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>无法保存文件 %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3614,6 +3659,10 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <message>
         <source>%1 already exists.</source>
         <translation>%1 已存在.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>您要替换它吗?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3748,6 +3797,13 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <message>
         <source>Description:</source>
         <translation>描述:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5331,6 +5387,123 @@ Seamly2D 是一款免费（开源）软件。
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>应用程序日志查看器</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>文件名</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>修改日期</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>复制到剪贴板</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>保存日志</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>删除日志</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>删除所有旧日志</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>打开日志文件夹</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>当前会话</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>最近 1 天（24 小时）</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>最近 2 天</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>所有日志文件</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>删除日志文件</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>确定要将“%1”移到回收站吗?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>无法将“%1”移到回收站。它可能已被当前活动会话锁定.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>没有旧日志</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>没有可删除的非活动日志文件.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>确定要将 %n 个旧日志文件移到回收站吗?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>删除未完成</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>无法将 %n 个日志文件移到回收站。它们可能已被另一个正在运行的会话锁定.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>保存日志文件</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>日志文件 (*.log);;文本文件 (*.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>无法将日志文件保存到“%1”:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>删除失败</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5601,6 +5774,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>无法同步测量值.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>纸样裁片信息</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6075,6 +6252,10 @@ Do you want to save your changes?</source>
         <translation>用于插入或修改图像的工具.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>纸样裁片信息 (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>最终测量</translation>
     </message>
@@ -6263,6 +6444,10 @@ Do you want to save your changes?</source>
         <translation>拆分裁片</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>纸样裁片信息...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>细节工具</translation>
     </message>
@@ -6359,6 +6544,18 @@ Do you want to save your changes?</source>
         <translation>显示文档信息</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>复制纸样裁片</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>复制选定的纸样裁片</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>日志文件查看器</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>测量文件不包括所有必需的测量值.</translation>
     </message>
@@ -6371,16 +6568,32 @@ Do you want to save your changes?</source>
         <translation>&lt;b&gt;工具::操作 - 旋转:&lt;/b&gt; 选择一个或多个对象 - 按住&lt;b&gt;%1&lt;/b&gt;进行多项选择，按&lt;b&gt;ENTER&lt;/b&gt;确认选择</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;工具::操作 - 旋转:&lt;/b&gt; 选择一个或多个对象——点击已选对象即可取消选择。按下 &lt;b&gt;ENTER&lt;/b&gt; 键确认所选内容</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;工具::操作 - 按线镜像:&lt;/b&gt; 选择一个或多个对象 - 按住 &lt;b&gt;%1&lt;/b&gt; 进行多项选择，按 &lt;b&gt;ENTER&lt;/b&gt; 确认选择</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;工具::操作 - 按线镜像:&lt;/b&gt; 选择一个或多个对象——点击已选对象即可取消选择。按下 &lt;b&gt;ENTER&lt;/b&gt; 键确认所选内容</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;工具::操作 - 按轴镜像:&lt;/b&gt; 选择一个或多个对象 - 按住 &lt;b&gt;%1&lt;/b&gt; 进行多项选择，按 &lt;b&gt;ENTER&lt;/b&gt; 确认选择</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;工具::操作 - 按轴镜像:&lt;/b&gt; 选择一个或多个对象——点击已选对象即可取消选择。按下 &lt;b&gt;ENTER&lt;/b&gt; 键确认所选内容</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;工具::操作 - 移动:&lt;/b&gt; 选择一个或多个对象 - 按住&lt;b&gt;%1&lt;/b&gt;进行多项选择，按&lt;b&gt;ENTER&lt;/b&gt;确认选择</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;工具::操作 - 移动:&lt;/b&gt; 选择一个或多个对象——点击已选对象即可取消选择。按下 &lt;b&gt;ENTER&lt;/b&gt; 键确认所选内容</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7160,6 +7373,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>严重错误!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>无法导出 AAMA DXF &apos;%1&apos;：%2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>打印错误</translation>
     </message>
@@ -7655,6 +7872,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>缺口 </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>裁片名称:</translation>
     </message>
@@ -7995,6 +8216,46 @@ Press enter to temporarily add it to the list.</source>
         <translation>路口</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">线</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>几何学</translation>
     </message>
@@ -8045,6 +8306,18 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>VExternal</source>
         <translation>V外部</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">终点</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8111,6 +8384,22 @@ Press enter to temporarily add it to the list.</source>
         <translation>之后编辑缝份宽度</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>粒线</translation>
     </message>
@@ -8133,6 +8422,14 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>路径中的每个点都必须是唯一的!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8274,6 +8571,14 @@ Press enter to temporarily add it to the list.</source>
         <translation>当前缝份</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>%1 副本</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 副本 %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>移动样板标签</translation>
     </message>
@@ -8308,6 +8613,18 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>rotate grainline</source>
         <translation>旋转纹理线</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>接缝线</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>切割线</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>裁片:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8352,6 +8669,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Show Piece Label</source>
         <translation>显示裁片标签</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>复制</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8436,6 +8757,14 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Update Node Angle</source>
         <translation>更新节点角度</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>复制纸样裁片</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(含缝份)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8534,6 +8863,73 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Diagonal Cross</source>
         <translation>对角十字</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>纸样裁片信息</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>将表格复制到剪贴板，以便粘贴到电子表格中</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>将表格导出为 CSV 文件</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>接缝线</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>切割线</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>裁片周长 </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>姓名</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>信</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>数量</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>缝份 (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>对折裁剪</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>内置</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>没有任何</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>片</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>导出为 CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>逗号分隔值</translation>
     </message>
 </context>
 <context>
@@ -9181,6 +9577,14 @@ Press enter to temporarily add it to the list.</source>
         <translation>始终使用当前笔</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>操作工具</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>使用 CTRL 键进行多选</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>对话框</translation>
     </message>
@@ -9417,6 +9821,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Cutouts</source>
         <translation>剪纸</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10881,6 +11289,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Export Pieces</source>
         <translation>导出裁片</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>纸样裁片信息</translation>
     </message>
     <message>
         <source>Layout</source>

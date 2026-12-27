@@ -1,11 +1,23 @@
 Name "Seamly2D installer"
 
-OutFile "Seamly2D-installer.exe"
+!ifndef SEAMLY_INSTALLER_STAGE
+  !define SEAMLY_INSTALLER_STAGE "."
+!endif
+
+OutFile "${SEAMLY_INSTALLER_STAGE}\Seamly2D-installer.exe"
+
+!ifdef SEAMLY_CAPTURE_UNINSTALLER
+  !uninstfinalize '$%SEAMLY_NSIS_UNINSTALLER_COMMAND%' = 0
+!endif
 
 ; Request application privileges for Windows Vista
 RequestExecutionLevel admin
 
 Unicode True
+
+!ifdef SEAMLY_NSIS_PLUGIN_DIR
+  !addplugindir "${SEAMLY_NSIS_PLUGIN_DIR}"
+!endif
 
 InstallDir $PROGRAMFILES\Seamly2D
 
@@ -26,28 +38,38 @@ Section "Seamly2D"
 
   SectionIn RO
 
-  SetOutPath $INSTDIR
+  ; Extract the VC++ runtime installers to $PLUGINSDIR, not $INSTDIR.
+  ; NSIS deletes $PLUGINSDIR when the installer exits, also after a failure.
+  ; /oname puts the files in $PLUGINSDIR without SetOutPath $PLUGINSDIR. 
+  ; A SetOutPath into that folder can lock it, and then NSIS cannot delete it.
+  ; SetOutPath $INSTDIR now runs after the redist. A failure during the redist creates no Program Files folder.
 
-  File /nonfatal "vc_redist.x64.exe"
-  File /nonfatal "vc_redist.arm64.exe"
+  InitPluginsDir
+  File /nonfatal "/oname=$PLUGINSDIR\vc_redist.x64.exe" "${SEAMLY_INSTALLER_STAGE}\vc_redist.x64.exe"
+  File /nonfatal "/oname=$PLUGINSDIR\vc_redist.arm64.exe" "${SEAMLY_INSTALLER_STAGE}\vc_redist.arm64.exe"
 
-  IfFileExists $INSTDIR\vc_redist.x64.exe 0 vc_redist_arm64
-  ExecWait '"$INSTDIR\vc_redist.x64.exe" /quiet /norestart'
+  IfFileExists $PLUGINSDIR\vc_redist.x64.exe 0 vc_redist_arm64
+  ExecWait '"$PLUGINSDIR\vc_redist.x64.exe" /quiet /norestart'
   goto after_vc_redist ;
+
   vc_redist_arm64:
-  IfFileExists $INSTDIR\vc_redist.arm64.exe 0 after_vc_redist
-  ExecWait '"$INSTDIR\vc_redist.arm64.exe" /quiet /norestart'
+  IfFileExists $PLUGINSDIR\vc_redist.arm64.exe 0 after_vc_redist
+  ExecWait '"$PLUGINSDIR\vc_redist.arm64.exe" /quiet /norestart'
   after_vc_redist:
 
-  ; relative to the location of this .nsi file, copy all the files/directories recursively
-  File /r *
+  SetOutPath $INSTDIR
+
+  ; Copy the staged files. Leave the VC++ runtime installers out of $INSTDIR.
+  File /r /x vc_redist.*.exe "${SEAMLY_INSTALLER_STAGE}\*"
 
   WriteRegStr HKLM SOFTWARE\NSIS_Seamly2D "Install_Dir" "$INSTDIR"
 
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Seamly2D" "DisplayName" "Seamly2D"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Seamly2D" "UninstallString" '"$INSTDIR\uninstall.exe"'
+  
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Seamly2D" "NoModify" 1
   WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Seamly2D" "NoRepair" 1
+
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
 SectionEnd

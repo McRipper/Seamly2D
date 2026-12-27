@@ -1696,6 +1696,22 @@ p, li { white-space: pre-wrap; }
         <translation>Második pont:</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometria</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Hossz:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Érték</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Szög:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Attribútumok</translation>
     </message>
@@ -2885,6 +2901,14 @@ p, li { white-space: pre-wrap; }
         <translation>Jobboldali legszélső pont</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>hossz szerint</translation>
     </message>
@@ -3507,6 +3531,27 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Simpan pesan kesalahan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>File teks</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Tidak dapat menyimpan file %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3640,6 +3685,10 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
         <translation>%1 már létezik.</translation>
     </message>
     <message>
+        <source>Do you want to replace it?</source>
+        <translation>Szeretné lecserélni?</translation>
+    </message>
+    <message>
         <source>%1 files with basename %2 already exist.</source>
         <translation>%1 fájl már létezik %2 alapnévvel.</translation>
     </message>
@@ -3748,6 +3797,13 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
     <message>
         <source>Description:</source>
         <translation>Leírás:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5330,6 +5386,125 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Penampil Log Aplikasi</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Fájlnév</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Módosítás dátuma</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Salin ke Papan Klip</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Napló mentése</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Hapus Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Összes régi napló törlése</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Buka Folder Log</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesi Saat Ini</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Hari Terakhir (24 Jam)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>2 Hari Terakhir</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Semua File Log</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tidak dapat membuka file: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Hapus File Log</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Biztosan a kukába szeretné helyezni a következőt: &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>A(z) &apos;%1&apos; nem helyezhető a kukába. Lehet, hogy az aktív munkamenet zárolja.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nincsenek régi naplók</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Nincsenek törölhető inaktív naplófájlok.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
+            <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>A törlés nem fejeződött be</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja.</numerusform>
+            <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja őket.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Naplófájl mentése</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Naplófájlok (*.log);;Szövegfájlok (*.txt);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>A mentés sikertelen</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Nem sikerült a naplófájl mentése ide: &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Gagal Menghapus</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5710,6 +5885,10 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     <message>
         <source>Export Pieces (E, P)</source>
         <translation>Darabok exportálása (E, P)</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Szabásminta-alkatrész adatai (P, I)</translation>
     </message>
     <message>
         <source>New Print Layout (N, L)</source>
@@ -6328,6 +6507,10 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
         <translation>Darabok exportálása</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Szabásminta-alkatrész adatai...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Részletmegmunkáló eszközök</translation>
     </message>
@@ -6462,6 +6645,18 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     <message>
         <source>Next Draft Block</source>
         <translation>Következő vázlatblokk</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Szabásminta-darab duplikálása</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Kijelölt szabásminta-darab duplikálása</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Penampil File Log</translation>
     </message>
     <message>
         <source>New pattern</source>
@@ -6649,19 +6844,35 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Eszköz::Műveletek - Forgatás:&lt;/b&gt; Válasszon ki egy vagy több objektumot - Tartsa lenyomva a &lt;b&gt;%1&lt;/b&gt; billentyűt többszörös kijelöléshez, nyomja meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűt a kijelölés megerősítéséhez</translation>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Forgatás:&lt;/b&gt; Jelöljön ki objektumokat (többszörös kijelöléshez tartsa lenyomva: &lt;b&gt;%1&lt;/b&gt;, majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Forgatás:&lt;/b&gt; Jelöljön ki objektumokat (újabb kattintással megszüntethető), majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Eszköz::Műveletek - Vonalról vonalra tükrözés:&lt;/b&gt; Jelöljön ki egy vagy több objektumot - Tartsa lenyomva a &lt;b&gt;%1&lt;/b&gt; billentyűt többszörös kijelöléshez, nyomja meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűt a kijelölés megerősítéséhez</translation>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Vonalról vonalra tükrözés:&lt;/b&gt; Jelöljön ki objektumokat (többszörös kijelöléshez tartsa lenyomva: &lt;b&gt;%1&lt;/b&gt;, majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Vonalról vonalra tükrözés:&lt;/b&gt; Jelöljön ki objektumokat (újabb kattintással megszüntethető), majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Eszköz::Műveletek - Tengely szerinti tükrözés:&lt;/b&gt; Válasszon ki egy vagy több objektumot - Tartsa lenyomva a &lt;b&gt;%1&lt;/b&gt; billentyűt többszörös kijelöléshez, nyomja meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűt a kijelölés megerősítéséhez</translation>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Tengely szerinti tükrözés:&lt;/b&gt; Jelöljön ki objektumokat (többszörös kijelöléshez tartsa lenyomva: &lt;b&gt;%1&lt;/b&gt;, majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Jelöljön ki objektumokat (újabb kattintással megszüntethető), majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Eszköz::Műveletek - Mozgatás:&lt;/b&gt; Válasszon ki egy vagy több objektumot - Tartsa lenyomva a &lt;b&gt;%1&lt;/b&gt; billentyűt többszörös kijelöléshez, nyomja meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűt a kijelölés megerősítéséhez</translation>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Mozgatás:&lt;/b&gt; Jelöljön ki objektumokat (többszörös kijelöléshez tartsa lenyomva: &lt;b&gt;%1&lt;/b&gt;, majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Eszköz::Műveletek - Mozgatás:&lt;/b&gt; Jelöljön ki objektumokat (újabb kattintással megszüntethető), majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -6681,7 +6892,7 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     </message>
     <message>
         <source>&lt;b&gt;Tool::Piece - Insert Nodes:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Eszköz::Darab - Csomópontok beszúrása:&lt;/b&gt; Válasszon ki egy vagy több objektumot - Tartsa lenyomva a &lt;b&gt;%1&lt;/b&gt; billentyűt többszörös kijelöléshez, nyomja meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűt a kijelölés megerősítéséhez</translation>
+        <translation>&lt;b&gt;Eszköz::Darab - Csomópontok beszúrása:&lt;/b&gt; Jelöljön ki objektumokat (többszörös kijelöléshez tartsa lenyomva: &lt;b&gt;%1&lt;/b&gt;, majd erősítse meg az &lt;b&gt;ENTER&lt;/b&gt; billentyűvel</translation>
     </message>
     <message>
         <source>Could not load the image.</source>
@@ -6856,6 +7067,10 @@ Nyomja meg az Enter billentyűt, hogy ideiglenesen hozzáadja a listához.</tran
     <message>
         <source>Export Pattern Pieces</source>
         <translation>Mintadarabok exportálása</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Szabásminta-alkatrész adatai</translation>
     </message>
     <message>
         <source>Piece mode</source>
@@ -7189,6 +7404,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Critical error!</source>
         <translation>Kritikus hiba!</translation>
+    </message>
+    <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nem lehet exportálni a(z) &apos;%1&apos; AAMA DXF fájlt: %2</translation>
     </message>
     <message>
         <source>Print error</source>
@@ -7654,6 +7873,10 @@ Menti a módosításokat?</translation>
         <translation>Bevágások </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Properties</source>
         <translation>Tulajdonságok</translation>
     </message>
@@ -8074,6 +8297,46 @@ Menti a módosításokat?</translation>
         <translation>Db:</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Vonal</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Select main path objects clockwise, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, or &lt;b&gt;CTRL&lt;/b&gt; to keep curve direction.</source>
         <translation>A fő útvonal objektumait az óramutató járásával megegyező irányban jelölje ki. A &lt;b&gt;SHIFT&lt;/b&gt; billentyűkombinációval megfordíthatja a görbe irányát, a &lt;b&gt;CTRL&lt;/b&gt; billentyűkombinációval pedig megtarthatja az irányát.</translation>
     </message>
@@ -8124,6 +8387,18 @@ Menti a módosításokat?</translation>
     <message>
         <source>Count</source>
         <translation>Gróf</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Vég</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8222,6 +8497,30 @@ Menti a módosításokat?</translation>
         <translation>Az útvonal minden pontjának egyedinek kell lennie!</translation>
     </message>
     <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Empty</source>
         <translation>Üres</translation>
     </message>
@@ -8273,6 +8572,18 @@ Menti a módosításokat?</translation>
         <translation>Jelenlegi varrásráhagyás</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Szabásminta-darab duplikálása</translation>
+    </message>
+    <message>
+        <source>%1 copy</source>
+        <translation>%1 másolat</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>%1 másolat %2</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>mintadarab címkéjének áthelyezése</translation>
     </message>
@@ -8307,6 +8618,22 @@ Menti a módosításokat?</translation>
     <message>
         <source>rotate grainline</source>
         <translation>szálkereszt elforgatása</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Varratvonal</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Vágásvonal</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(varrásszélességgel együtt)</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Darab:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8351,6 +8678,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Darabcímke megjelenítése</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Másodpéldány</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8533,6 +8864,73 @@ Menti a módosításokat?</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Átlós kereszt</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Szabásminta-alkatrész adatai</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Táblázat másolása a vágólapra táblázatkezelőbe való beillesztéshez</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Táblázat exportálása CSV-fájlként</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Varratvonal</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Vágásvonal</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Alkatrész kerülete </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Levél</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Mennyiség</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Varrásszélesség (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Szabás hajtásvonalon</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Beépített</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nincs</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>darab</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Exportálás CSV-be</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Vesszővel elválasztott értékek</translation>
     </message>
 </context>
 <context>
@@ -9244,6 +9642,14 @@ Menti a módosításokat?</translation>
         <translation>Automatikusan törlődő képlet</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Műveleti eszközök</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Több objektum kiválasztásához használja a CTRL billentyűt</translation>
+    </message>
+    <message>
         <source>Use native dialogs</source>
         <translation>Használjon natív párbeszédablakokat</translation>
     </message>
@@ -9436,6 +9842,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Cutouts</source>
         <translation>Kivágások</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10916,6 +11326,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Darabok exportálása</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Szabásminta-alkatrész adatai</translation>
     </message>
     <message>
         <source>Layout</source>

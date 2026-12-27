@@ -1689,6 +1689,22 @@ p, li { white-space: pre-wrap; }
         <translation>Selectie</translation>
     </message>
     <message>
+        <source>Geometry</source>
+        <translation>Geometrie</translation>
+    </message>
+    <message>
+        <source>Length:</source>
+        <translation>Lengte:</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Waarde</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Hoek:</translation>
+    </message>
+    <message>
         <source>Attributes</source>
         <translation>Kenmerken</translation>
     </message>
@@ -2886,6 +2902,14 @@ p, li { white-space: pre-wrap; }
         <translation>Uiterst rechterpunt</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>op lengte</translation>
     </message>
@@ -3492,6 +3516,27 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Foutmelding opslaan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Tekstbestanden</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Kan het bestand %1 niet opslaan.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3599,6 +3644,10 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     <message>
         <source>%1 already exists.</source>
         <translation>%1 bestaat al.</translation>
+    </message>
+    <message>
+        <source>Do you want to replace it?</source>
+        <translation>Wilt u het vervangen?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
@@ -3733,6 +3782,13 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     <message>
         <source>Description:</source>
         <translation>Beschrijving:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5314,6 +5370,125 @@ Het programma wordt geleverd in de staat waarin het zich bevindt, zonder enige g
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Toepassingslogboekweergave</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Bestandsnaam</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Gewijzigd op</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopiëren naar klembord</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Logboek opslaan</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Logboek verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Alle oude logboeken verwijderen</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Logboekmap openen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Afsluiten</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Huidige sessie</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Laatste dag (24 uur)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Laatste 2 dagen</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Alle logbestanden</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Kan bestand niet openen: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Logbestand verwijderen</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Weet u zeker dat u &apos;%1&apos; naar de prullenbak wilt verplaatsen?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Kan &apos;%1&apos; niet naar de prullenbak verplaatsen. Het bestand is mogelijk vergrendeld door de actieve sessie.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Geen oude logboeken</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Er zijn geen inactieve logbestanden om te verwijderen.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Weet u zeker dat u %n oud logbestand naar de prullenbak wilt verplaatsen?</numerusform>
+            <numerusform>Weet u zeker dat u %n oude logbestanden naar de prullenbak wilt verplaatsen?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Verwijderen onvolledig</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Kan %n logbestand niet naar de prullenbak verplaatsen. Het is mogelijk vergrendeld door een andere actieve sessie.</numerusform>
+            <numerusform>Kan %n logbestanden niet naar de prullenbak verplaatsen. Ze zijn mogelijk vergrendeld door een andere actieve sessie.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Logbestand opslaan</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Logbestanden (*.log);;Tekstbestanden (*.txt);;Alle bestanden (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Opslaan mislukt</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Kan het logbestand niet opslaan naar &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Verwijderen mislukt</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -5584,6 +5759,10 @@ Wil je de veranderingen opslaan?</translation>
     <message>
         <source>Couldn&apos;t sync measurements.</source>
         <translation>Kan maten niet synchroniseren.</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Patroondeel-info</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6058,6 +6237,10 @@ Wil je de veranderingen opslaan?</translation>
         <translation>Hulpmiddelen voor het invoegen of wijzigen van afbeeldingen.</translation>
     </message>
     <message>
+        <source>Pattern Piece Info (P, I)</source>
+        <translation>Patroondeel-info (P, I)</translation>
+    </message>
+    <message>
         <source>Final measurements</source>
         <translation>Eindmetingen</translation>
     </message>
@@ -6246,6 +6429,10 @@ Wil je de veranderingen opslaan?</translation>
         <translation>Exporteer Patroondelen</translation>
     </message>
     <message>
+        <source>Pattern Piece Info...</source>
+        <translation>Patroondeel-info...</translation>
+    </message>
+    <message>
         <source>Detail tools</source>
         <translation>Patroondeel Gereedschappen</translation>
     </message>
@@ -6342,6 +6529,18 @@ Wil je de veranderingen opslaan?</translation>
         <translation>Toon Document Info</translation>
     </message>
     <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Patroondeel dupliceren</translation>
+    </message>
+    <message>
+        <source>Duplicate selected pattern piece</source>
+        <translation>Geselecteerd patroondeel dupliceren</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Logbestandweergave</translation>
+    </message>
+    <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
         <translation>Matenbestand bevat niet alle benodigde maten.</translation>
     </message>
@@ -6354,16 +6553,32 @@ Wil je de veranderingen opslaan?</translation>
         <translation>&lt;b&gt;Gereedschap::Bewerkingen - Draaiing:&lt;/b&gt; Kies een of meer objecten - Druk &lt;b&gt;%1&lt;/b&gt; voor meervoudige selectie, Druk &lt;b&gt;ENTER&lt;/b&gt; om selectie te bevestigen</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Gereedschap::Bewerkingen - Draaiing:&lt;/b&gt; Kies een of meer objecten. Klik op een geselecteerd object om de selectie ervan ongedaan te maken. Bevestig de selectie door op &lt;b&gt;ENTER&lt;/b&gt; te drukken</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Gereedschap::Bewerkingen - Spiegel over Lijn:&lt;/b&gt; Kies een of meer objecten. Druk &lt;b&gt;%1&lt;/b&gt; voor meervoudige selectxie, Druk &lt;b&gt;ENTER&lt;/b&gt; om selectie te bevestigen</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Gereedschap::Bewerkingen - Spiegel over Lijn:&lt;/b&gt; Kies een of meer objecten. Klik op een geselecteerd object om de selectie ervan ongedaan te maken. Bevestig de selectie door op &lt;b&gt;ENTER&lt;/b&gt; te drukken</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Gereedschap::Bewerkingen - Spiegel over As:&lt;/b&gt; Kies een of meerdere objecten - Druk &lt;b&gt;%1&lt;/b&gt; voor meervoudige selectxie, Druk &lt;b&gt;ENTER&lt;/b&gt; om selectie te bevestigen</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Kies een of meer objecten. Klik op een geselecteerd object om de selectie ervan ongedaan te maken. Bevestig de selectie door op &lt;b&gt;ENTER&lt;/b&gt; te drukken</translation>
+    </message>
+    <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
         <translation>&lt;b&gt;Gereedschap::Bewerkingen - Verplaats:&lt;/b&gt; Kies een of meerdere objecten - Druk &lt;b&gt;%1&lt;/b&gt; voor meervoudige selectxie, Druk &lt;b&gt;ENTER&lt;/b&gt; om selectie te bevestigen</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
+        <translation>&lt;b&gt;Gereedschap::Bewerkingen - Verplaats:&lt;/b&gt; Kies een of meer objecten. Klik op een geselecteerd object om de selectie ervan ongedaan te maken. Bevestig de selectie door op &lt;b&gt;ENTER&lt;/b&gt; te drukken</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7143,6 +7358,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Cruciale fout!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Kan AAMA DXF &apos;%1&apos; niet exporteren: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Afdruk fout</translation>
     </message>
@@ -7638,6 +7857,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Pasmarkeringen </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Naam patroonlabel:</translation>
     </message>
@@ -7978,6 +8201,46 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Kruispunt van lijnen</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Lijn</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
@@ -8028,6 +8291,18 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>VExternal</source>
         <translation>Externe V</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Einde</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8094,6 +8369,22 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Verander breedte naadtoeslag voorbij het kernpunt</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Recht van draad</translation>
     </message>
@@ -8116,6 +8407,14 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Elk punt in het pad moet uniek zijn!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -8257,6 +8556,14 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Huidige naadtoeslag</translation>
     </message>
     <message>
+        <source>%1 copy</source>
+        <translation>Kopie van %1</translation>
+    </message>
+    <message>
+        <source>%1 copy %2</source>
+        <translation>Kopie van %1 %2&gt;</translation>
+    </message>
+    <message>
         <source>move pattern piece label</source>
         <translation>Verplaats patroondeellabel</translation>
     </message>
@@ -8291,6 +8598,18 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>rotate grainline</source>
         <translation>draai de recht-van-draad</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Stiklijn</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Kniplijn</translation>
+    </message>
+    <message>
+        <source>Piece:</source>
+        <translation>Patroondeel:</translation>
     </message>
     <message>
         <source>Properties</source>
@@ -8335,6 +8654,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Show Piece Label</source>
         <translation>Toon label Patroondeel</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Dubbel</translation>
     </message>
     <message>
         <source>Rename...</source>
@@ -8419,6 +8742,14 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Update Node Angle</source>
         <translation>Knooppunthoek bijwerken</translation>
+    </message>
+    <message>
+        <source>Duplicate Pattern Piece</source>
+        <translation>Patroondeel dupliceren</translation>
+    </message>
+    <message>
+        <source>(SA built in)</source>
+        <translation>(naadtoeslag inbegrepen)</translation>
     </message>
     <message>
         <source>Update Notch</source>
@@ -8517,6 +8848,73 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Diagonal Cross</source>
         <translation>Diagonaal Kruis</translation>
+    </message>
+</context>
+<context>
+    <name>PieceInfoDialog</name>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Patroondeel-info</translation>
+    </message>
+    <message>
+        <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
+        <translation>Kopieer de tabel naar het klembord om in een spreadsheet te plakken</translation>
+    </message>
+    <message>
+        <source>Export the table as a CSV file</source>
+        <translation>Exporteer de tabel als een CSV-bestand</translation>
+    </message>
+    <message>
+        <source>Seam Line</source>
+        <translation>Stiklijn</translation>
+    </message>
+    <message>
+        <source>Cut Line</source>
+        <translation>Kniplijn</translation>
+    </message>
+    <message>
+        <source>Length around the piece </source>
+        <translation>Omtrek van het patroondeel </translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Letter</source>
+        <translation>Letter</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Aantal</translation>
+    </message>
+    <message>
+        <source>Seam Allowance (%1)</source>
+        <translation>Naadtoeslag (%1)</translation>
+    </message>
+    <message>
+        <source>Cut on fold</source>
+        <translation>Op de stofvouw knippen</translation>
+    </message>
+    <message>
+        <source>Built in</source>
+        <translation>Ingebouwd</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Geen</translation>
+    </message>
+    <message>
+        <source>pieces</source>
+        <translation>delen</translation>
+    </message>
+    <message>
+        <source>Export to CSV</source>
+        <translation>Exporteer naar CSV</translation>
+    </message>
+    <message>
+        <source>Comma-Separated Values</source>
+        <translation>Door komma&apos;s gescheiden waarden</translation>
     </message>
 </context>
 <context>
@@ -9164,6 +9562,14 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Gebruik altijd een actuele pen</translation>
     </message>
     <message>
+        <source>Operations Tools</source>
+        <translation>Bewerkingen Gereedschappen</translation>
+    </message>
+    <message>
+        <source>Use CTRL for multiple object selection</source>
+        <translation>Gebruik CTRL voor meervoudige objectselectie</translation>
+    </message>
+    <message>
         <source>Dialogs</source>
         <translation>Dialogen</translation>
     </message>
@@ -9400,6 +9806,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Uitsnijdingen</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
@@ -10864,6 +11274,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Export Pieces</source>
         <translation>Exporteer Patroondelen</translation>
+    </message>
+    <message>
+        <source>Pattern Piece Info</source>
+        <translation>Patroondeel-info</translation>
     </message>
     <message>
         <source>Layout</source>
