@@ -273,8 +273,12 @@ jobs:
           ./scripts/version.sh ${VERSION_NUMBER}
 
       - name: qmake/make seamly2d.exe and seamlyme.exe
+        env:
+          # nmake serializes targets. Compile the source batches within each target in parallel.
+          CL: /MP4
         run: |
           ${{ matrix.qmake }} Seamly2D.pro -config release CONFIG+=noTests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           nmake
 
       - name: Build and run native Windows MCP tests
@@ -289,8 +293,26 @@ jobs:
           $env:SEAMLY_MCP_TEST_APP = (Resolve-Path src\app\seamly2d\bin\seamly2d.exe).Path
           $env:SEAMLY_MCP_TEST_SERVER = (Resolve-Path src\app\seamly2d\bin\seamly2d-mcp.exe).Path
           $env:QT_QPA_PLATFORM_PLUGIN_PATH = "$(qmake -query QT_INSTALL_PLUGINS)/platforms"
-          & src\test\McpTest\bin\McpTest.exe
-          exit $LASTEXITCODE
+          # QtTest may send its default Windows output to the debugger on a hosted runner.
+          $report = Join-Path $env:RUNNER_TEMP 'McpTest.txt'
+          try {
+            & .\src\test\McpTest\bin\McpTest.exe -o "$report,txt" -v1
+            $testExit = $LASTEXITCODE
+          } finally {
+            if (Test-Path -LiteralPath $report) { Get-Content -LiteralPath $report }
+          }
+          if ($testExit -ne 0) { exit $testExit }
+          if (-not (Select-String -LiteralPath $report -Pattern '^Totals: [1-9][0-9]* passed, 0 failed, 0 skipped' -Quiet)) {
+            throw 'The Windows MCP test suite did not complete without failures or skips.'
+          }
+
+      - name: Keep Windows MCP diagnostics
+        if: always() && matrix.msvc-arch == 'x64'
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-mcp-test-results
+          path: ${{ runner.temp }}/McpTest.txt
+          if-no-files-found: warn
 
       - name: Verify Windows plugin launcher
         if: matrix.msvc-arch == 'x64'
