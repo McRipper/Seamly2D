@@ -140,7 +140,9 @@ jobs:
   macos:
     if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'weblate'
     name: 'macOS: Build'
-    runs-on: macos-26
+    # Use the Intel pool for feature pushes when hosted arm64 capacity is scarce.
+    # Both runners build universal binaries. PRs and releases keep the arm64 runner.
+    runs-on: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && 'macos-26-intel' || 'macos-26' }}
     needs: version
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
@@ -209,6 +211,10 @@ jobs:
           make -j$(sysctl -n hw.logicalcpu)
           test -x "$SEAMLY_MCP_TEST_APP"
           test -x "$SEAMLY_MCP_TEST_SERVER"
+          for arch in x86_64 arm64; do
+            lipo "$SEAMLY_MCP_TEST_APP" -verify_arch "$arch"
+            lipo "$SEAMLY_MCP_TEST_SERVER" -verify_arch "$arch"
+          done
           ./bin/McpTest
 
       - uses: actions/upload-artifact@v7
