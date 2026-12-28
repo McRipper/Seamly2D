@@ -191,20 +191,6 @@ int main(int argc, char *argv[])
     // Set the main window for the application
     app.setMainWindow(&window);
 
-    // No listener is created unless the user explicitly enables the local bridge.
-    const QString mcp_socket = qEnvironmentVariable("SEAMLY_MCP_SOCKET");
-    if (Application2D::isGUIMode())
-    {
-        auto *bridge = new McpBridge(&window);
-        window.setMcpBridge(bridge);
-        const bool start_mcp = qApp->Seamly2DSettings()->value("mcp/autoStart", false).toBool();
-        if ((!mcp_socket.isEmpty() && !bridge->start(mcp_socket)) ||
-            (mcp_socket.isEmpty() && start_mcp && !bridge->startDefault()))
-        {
-            qWarning() << "MCP bridge disabled:" << bridge->errorString();
-        }
-    }
-
     int msec = 0;
     // Show the main window before loading the pattern if in GUI mode
     if (Application2D::isGUIMode())
@@ -213,8 +199,26 @@ int main(int argc, char *argv[])
         msec = 15; // set delay for correct initial zoom
     }
 
-    // Process command line arguments after a delay
-    QTimer::singleShot(msec, &window, &MainWindow::processCommandLine);
+    // Expose the local endpoint only after the startup file has been processed.
+    // An early client must never receive a state token for the initial empty window.
+    QTimer::singleShot(msec, &window, [&window]()
+    {
+        window.processCommandLine();
+        if (!Application2D::isGUIMode())
+        {
+            return;
+        }
+
+        auto *bridge = new McpBridge(&window);
+        window.setMcpBridge(bridge);
+        const QString socket = qEnvironmentVariable("SEAMLY_MCP_SOCKET");
+        const bool autoStart = qApp->Seamly2DSettings()->value("mcp/autoStart", false).toBool();
+        if ((!socket.isEmpty() && !bridge->start(socket)) ||
+            (socket.isEmpty() && autoStart && !bridge->startDefault()))
+        {
+            qInfo() << "MCP bridge disabled:" << bridge->errorString();
+        }
+    });
 
     // Capture the event loop return code instead of returning instantly
     int result = app.exec();

@@ -7086,21 +7086,31 @@ void MainWindow::removeEmptyLinesText(const QString &filename, bool isPattern)
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) return;
 
     QString cleanedContent;
+    bool needsCleanup = false;
     QTextStream in(&file);
     while (!in.atEnd())
     {
         QString line = in.readLine();
-        if (isPattern)
+        if (isPattern && line.contains(QStringLiteral("lineWeight=\"1.00\"")))
         {
             line.replace(QString("lineWeight=\"1.00\""), QString("lineWeight=\"1\""));
+            needsCleanup = true;
         }
         // trimmed().isEmpty() checks if line is empty or only whitespace
-        if (!line.trimmed().isEmpty())
+        if (line.trimmed().isEmpty())
         {
-            cleanedContent += line + "\n";
+            needsCleanup = true;
+            continue;
         }
+        cleanedContent += line + "\n";
     }
     file.close();
+
+    // Opening a clean file must preserve its bytes, including LF endings on Windows.
+    if (!needsCleanup || in.status() != QTextStream::Ok)
+    {
+        return;
+    }
 
     if (file.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
     {

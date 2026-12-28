@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "../../app/seamly2d_mcp/mcp_server.h"
 #include "../../app/mcp_local.h"
+#include "../../libs/vmisc/vlockguard.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -11,7 +12,6 @@
 #include <QLibraryInfo>
 #include <QLocalServer>
 #include <QLocalSocket>
-#include <QLockFile>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
@@ -266,6 +266,13 @@ public:
         if (!client.initialize())
         {
             return fail("MCP initialization failed.");
+        }
+        // The very first read must see the requested pattern, even on a fast runner.
+        const auto reply = client.call("get_pattern_summary");
+        const auto opened = reply.value("structuredContent").toObject().value("file").toString();
+        if (opened.isEmpty() || QFileInfo(opened) != QFileInfo(pattern_path))
+        {
+            return fail("Unexpected startup document: " + QString::fromUtf8(QJsonDocument(reply).toJson()));
         }
         return true;
     }
@@ -606,9 +613,13 @@ void McpTest::bridgeTransport()
     dropped->abort();
     QCOMPARE(client.receive().value("result").toObject().value("isError"), QJsonValue(true));
     QVERIFY(!listener.hasPendingConnections());
+    // On Windows a live session keeps the named pipe busy even after closing the listener.
+    dropped.reset();
+    presence->abort();
+    presence.reset();
     listener.close();
     const auto failed = client.call(QStringLiteral("get_selection"));
-    QCOMPARE(failed.value("isError"), QJsonValue(true));
+    QVERIFY2(failed.value("isError").toBool(), qPrintable(QString::fromUtf8(QJsonDocument(failed).toJson())));
     QVERIFY(failed.value("content").toArray().at(0).toObject().value("text").toString().contains("not retried"));
 }
 
@@ -734,9 +745,8 @@ void McpTest::endpointExclusivity()
                 diagnostics += log.readAll();
             }
         }
-        // Pattern loading follows the bridge startup attempt. Keep warnings
-        // disabled so unrelated Qt warnings cannot open modal test dialogs.
-        return diagnostics.contains("Pattern file ") && diagnostics.contains(" was locked.");
+        // A file lock alone does not prove that the second listener was rejected.
+        return diagnostics.contains("MCP bridge disabled:") || diagnostics.contains("Local MCP bridge listening at");
     };
     QTRY_VERIFY2_WITH_TIMEOUT(loaded(), qPrintable(QString::fromUtf8(diagnostics)), 15000);
     QVERIFY2(!diagnostics.contains("Local MCP bridge listening at"), "A second app acquired an occupied endpoint.");
@@ -1318,10 +1328,9 @@ void McpTest::measurementFiles()
     QCOMPARE(read_bytes(), original);
     update.insert("file_token", file_token);
     {
-        const auto lock_path = QFileInfo(path).dir().filePath("." + QFileInfo(path).fileName() + ".locked");
-        QLockFile lock(lock_path);
-        lock.setStaleLockTime(0);
-        QVERIFY(lock.tryLock());
+        // Use the same platform-specific lock path as SeamlyMe.
+        VLockGuard<char> lock(path);
+        QVERIFY(lock.IsLocked());
         QCOMPARE(edit("write_measurements_file", update).value("isError"), QJsonValue(true));
         QCOMPARE(read_bytes(), original);
     }
