@@ -53,6 +53,14 @@ void MainWindow::initializeMcpToolBar()
                 }
                 updateMcpStatus();
             });
+    auto *startup = menu->addAction(tr("Enable MCP at startup"));
+    startup->setCheckable(true);
+    startup->setChecked(qApp->Seamly2DSettings()->value("mcp/autoStart", false).toBool());
+    connect(startup, &QAction::triggered, this,
+            [](bool enabled)
+            {
+                qApp->Seamly2DSettings()->setValue("mcp/autoStart", enabled);
+            });
     menu->addAction(tr("Verify connection"), this, &MainWindow::verifyMcpConnection);
     auto *copy = menu->addAction(tr("Copy socket path"));
     connect(copy, &QAction::triggered, this,

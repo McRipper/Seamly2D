@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "mcp_bridge.h"
+#include "mcp_geometry.h"
 #include "mcp_measurements.h"
 #include "../../mcp_local.h"
 
@@ -17,7 +18,6 @@
 #include <QComboBox>
 #include <QDomDocument>
 #include <QPainter>
-#include <QPolygonF>
 #include <QPdfWriter>
 #include <QProcess>
 #include <QProcessEnvironment>
@@ -47,6 +47,7 @@
 #include <cmath>
 #include <memory>
 #include <stdexcept>
+#include <utility>
 #ifdef Q_OS_UNIX
 #include <unistd.h>
 #endif
@@ -86,6 +87,41 @@ QString objectType(GOType type)
     default:
         return QStringLiteral("unknown");
     }
+}
+
+/** @brief Collect each block's geometry without changing the active block or the undo stack. */
+QHash<quint32, QSharedPointer<VGObject>> patternObjects(VPattern *doc, const VContainer *current)
+{
+    if (doc->draftBlockCount() <= 1)
+    {
+        return *current->DataGObjects();
+    }
+
+    // As in VPattern::setCurrentData, the last tool holds the block's snapshot. It can also
+    // contain earlier blocks, so take each object only from the block that owns its tool.
+    QHash<QString, quint32> last_tool;
+    QHash<quint32, QString> owner;
+    for (const auto &record : std::as_const(*doc->getHistory()))
+    {
+        last_tool.insert(record.getDraftBlockName(), record.getId());
+        owner.insert(record.getId(), record.getDraftBlockName());
+    }
+    QHash<quint32, QSharedPointer<VGObject>> result;
+    for (auto block = last_tool.cbegin(); block != last_tool.cend(); ++block)
+    {
+        const auto snapshot = block.key() == doc->getActiveDraftBlockName()
+                                  ? *current
+                                  : VAbstractPattern::getTool(block.value())->getData();
+        const auto &objects = *snapshot.DataGObjects();
+        for (auto it = objects.cbegin(); it != objects.cend(); ++it)
+        {
+            if (owner.value(it.value()->getIdTool()) == block.key())
+            {
+                result.insert(it.key(), it.value());
+            }
+        }
+    }
+    return result;
 }
 
 /** @brief Describe a geometry object, including point coordinates in document units. */
@@ -183,6 +219,133 @@ QJsonObject attributesJson(const QDomElement &element)
         attributes.insert(map.item(i).nodeName(), map.item(i).nodeValue());
     }
     return attributes;
+}
+
+void stageSeamAllowance(QDomElement piece, const QJsonObject &arguments)
+{
+    if (arguments.contains("enabled"))
+    {
+        piece.setAttribute("seamAllowance", arguments.value("enabled").toBool() ? "true" : "false");
+    }
+    if (arguments.contains("built_in"))
+    {
+        piece.setAttribute("seamAllowanceBuiltIn", arguments.value("built_in").toBool() ? "true" : "false");
+    }
+    if (arguments.contains("width"))
+    {
+        piece.setAttribute("width", arguments.value("width").toString());
+    }
+    for (const auto &entry : arguments.value("nodes").toArray())
+    {
+        const auto row = entry.toObject();
+        QDomElement target;
+        for (auto node = piece.firstChildElement("nodes").firstChildElement("node"); !node.isNull();
+             node = node.nextSiblingElement("node"))
+        {
+            if (node.attribute("idObject").toInt() == row.value("node_id").toInt())
+            {
+                target = node;
+            }
+        }
+        require(!target.isNull(), "Seam-allowance node does not belong to this piece.");
+        require(target.attribute("type") == "NodePoint", "Only point nodes accept seam-allowance widths.");
+        for (const auto &key : {"before", "after"})
+        {
+            if (row.contains(key))
+            {
+                target.setAttribute(key, row.value(key).toString());
+            }
+        }
+    }
+}
+
+// Only changes to the private XML copy are allowed here. The worker evaluates
+// formulas against the final document, including variables changed in the batch.
+void stageDocumentChange(QDomDocument &candidate, const QDomElement &active, const QString &method,
+                         const QJsonObject &arguments)
+{
+    auto root = candidate.documentElement();
+    if (method == "set_variable" || method == "delete_variable")
+    {
+        const auto name = arguments.value("name").toString();
+        require(name.startsWith('#') && QRegularExpression(NameRegExp()).match(name.mid(1)).hasMatch(),
+                "Custom variable names begin with # and use valid identifiers.");
+        auto variables = root.firstChildElement("variables");
+        if (variables.isNull())
+        {
+            variables = candidate.createElement("variables");
+            root.insertBefore(variables, root.firstChildElement("draftBlock"));
+        }
+        QDomElement variable;
+        for (auto node = variables.firstChildElement("variable"); !node.isNull();
+             node = node.nextSiblingElement("variable"))
+        {
+            if (node.attribute("name") == name)
+            {
+                variable = node;
+            }
+        }
+        if (method == "delete_variable")
+        {
+            require(!variable.isNull(), "Unknown custom variable.");
+            variables.removeChild(variable);
+        }
+        else
+        {
+            if (variable.isNull())
+            {
+                variable = candidate.createElement("variable");
+                variable.setAttribute("name", name);
+                variable.setAttribute("description", "");
+                variables.appendChild(variable);
+            }
+            variable.setAttribute("formula", arguments.value("formula").toString());
+            if (arguments.contains("description"))
+            {
+                variable.setAttribute("description", arguments.value("description").toString());
+            }
+        }
+    }
+    else if (method == "update_object" || method == "delete_object")
+    {
+        auto element = elementWithId(candidate, static_cast<quint32>(arguments.value("id").toInt()));
+        require(!element.isNull(), "Unknown element ID.");
+        if (method == "delete_object")
+        {
+            element.parentNode().removeChild(element);
+        }
+        else
+        {
+            const auto attrs = arguments.value("attributes").toObject();
+            require(!attrs.contains("id"), "Use a complete document transaction to change IDs.");
+            for (auto entry = attrs.begin(); entry != attrs.end(); ++entry)
+            {
+                element.setAttribute(entry.key(), entry.value().toString());
+            }
+        }
+    }
+    else if (method == "create_tool")
+    {
+        auto fragment = parseXml(arguments.value("xml").toString().toUtf8());
+        auto element = candidate.importNode(fragment.documentElement(), true).toElement();
+        if (!element.hasAttribute("id"))
+        {
+            element.setAttribute("id", freshId(candidate));
+        }
+        auto section = active.firstChildElement(arguments.value("section").toString());
+        require(!section.isNull(), "Unknown or absent draft-block section.");
+        section.appendChild(element);
+    }
+    else if (method == "set_seam_allowance")
+    {
+        auto piece = elementWithId(candidate, static_cast<quint32>(arguments.value("id").toInt()));
+        require(piece.tagName() == "piece" && piece.parentNode().nodeName() == "pieces", "Unknown piece ID.");
+        stageSeamAllowance(piece, arguments);
+    }
+    else
+    {
+        throw std::runtime_error("Unsupported batch operation.");
+    }
 }
 
 /** @brief Restore document snapshots through the native undo stack. */
@@ -584,7 +747,7 @@ QByteArray McpBridge::validateDocument(const QByteArray &xml, const QString &ori
     file.close();
     if (!allow_conversion)
     {
-        require(candidate.documentElement().firstChildElement("version").text() == "0.7.6",
+        require(candidate.documentElement().firstChildElement("version").text() == VPatternConverter::PatternMaxVerStr,
                 "Document edits require the current pattern version.");
     }
     auto env = QProcessEnvironment::systemEnvironment();
@@ -717,7 +880,9 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
     auto *data = m_window->pattern;
     auto *stack = qApp->getUndoStack();
     const QString token = stateToken();
-    const auto objects = data->DataGObjects();
+    const bool read_geometry = method == "get_pattern_summary" || method == "list_objects" || method == "get_object" ||
+                               method == "get_selection" || method == "update_piece";
+    const auto objects = read_geometry ? patternObjects(doc, data) : *data->DataGObjects();
     const bool modified = doc->IsModified() || m_window->isWindowModified() || !stack->isClean();
     const auto summary = [this]()
     {
@@ -738,7 +903,7 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                 {"coordinates", "x right, y down; document units; counterclockwise degrees"},
                 {"modified", modified},
                 {"read_only", doc->isReadOnly()},
-                {"object_count", static_cast<int>(objects->size())},
+                {"object_count", static_cast<int>(objects.size())},
                 {"piece_count", static_cast<int>(data->DataPieces()->size())},
                 {"measurement_names", QJsonArray::fromStringList(doc->ListMeasurements())},
                 {"can_undo", stack->canUndo()},
@@ -820,10 +985,6 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
         require(data->DataPieces()->contains(id), "Unknown piece ID.");
         const auto element = elementWithId(*doc, id);
         const auto piece = data->DataPieces()->value(id);
-        VContainer geometry_data(*data);
-        geometry_data.AddVariable(currentSeamAllowance,
-                                  new CustomVariable(&geometry_data, currentSeamAllowance, 0, piece.GetSAWidth(),
-                                                     QString::number(piece.GetSAWidth(), 'g', 17), true));
         QJsonArray nodes;
         for (auto node = element.firstChildElement("nodes").firstChildElement("node"); !node.isNull();
              node = node.nextSiblingElement("node"))
@@ -834,32 +995,118 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
             row.insert("object_id", model.attribute("idObject").toInt());
             nodes.append(row);
         }
-        const auto outline = [](const QVector<QPointF> &points)
+        auto result = McpGeometry::describe(id, piece, true);
+        result.insert("state_token", token);
+        result.insert("id", static_cast<double>(id));
+        result.insert("attributes", attributesJson(element));
+        result.insert("nodes", nodes);
+        return result;
+    }
+    if (method == "compare_seams")
+    {
+        require(!m_window->m_changes, "Refresh externally changed measurements before comparing seams.");
+        auto result = McpGeometry::compare(data, arguments);
+        result.insert("state_token", token);
+        result.insert("unit", summary().value("unit"));
+        return result;
+    }
+    if (method == "validate_pattern" || method == "get_pattern_snapshot")
+    {
+        const bool validate = method == "validate_pattern";
+        const bool full = !validate && arguments.value("include_geometry").toBool();
+        QJsonArray issues;
+        if (validate)
         {
-            require(points.size() <= 10000, "Piece outline exceeds the read limit.");
-            QJsonArray result;
-            qreal area = 0;
-            for (int i = 0; i < points.size(); ++i)
+            if (m_window->m_changes)
             {
-                const auto a = points.at(i), b = points.at((i + 1) % points.size());
-                area += a.x() * b.y() - b.x() * a.y();
-                result.append(QJsonObject{{"x", qApp->fromPixel(a.x())}, {"y", qApp->fromPixel(a.y())}});
+                issues.append("Externally changed measurements need to be synchronized.");
             }
-            const auto bounds = QPolygonF(points).boundingRect();
-            const auto factor = qApp->fromPixel(1);
-            return QJsonObject{{"points", result},
-                               {"area", std::abs(area) * factor * factor / 2},
-                               {"bounds", QJsonObject{{"x", qApp->fromPixel(bounds.x())},
-                                                      {"y", qApp->fromPixel(bounds.y())},
-                                                      {"width", qApp->fromPixel(bounds.width())},
-                                                      {"height", qApp->fromPixel(bounds.height())}}}};
-        };
-        return {{"state_token", token},
-                {"id", static_cast<double>(id)},
-                {"attributes", attributesJson(element)},
-                {"nodes", nodes},
-                {"main_path", outline(piece.mainPathPoints(data))},
-                {"seam_allowance_path", outline(piece.seamAllowancePoints(&geometry_data))}};
+            try
+            {
+                validateDocument(doc->toByteArray(), qApp->getFilePath());
+            }
+            catch (const VException &error)
+            {
+                issues.append(error.ErrorMessage());
+            }
+            catch (const std::exception &error)
+            {
+                issues.append(QString::fromUtf8(error.what()));
+            }
+        }
+        QJsonArray pieces;
+        const auto list = execute("list_pieces", {}).value("pieces").toArray();
+        qsizetype bytes = 0;
+        for (const auto &entry : list)
+        {
+            const auto id = static_cast<quint32>(entry.toObject().value("id").toInt());
+            try
+            {
+                require(data->DataPieces()->contains(id), "Missing piece geometry.");
+                const auto piece = data->DataPieces()->value(id);
+                auto row = full ? execute("get_piece", {{"id", static_cast<double>(id)}})
+                                : McpGeometry::describe(id, piece, false);
+                if (validate)
+                {
+                    require(row.value("main_path").toObject().value("area").toDouble() > 0, "Degenerate main contour.");
+                    if (piece.hasSeamAllowance() && !piece.hasSeamAllowanceBuiltIn())
+                    {
+                        require(row.value("seam_allowance_path").toObject().value("area").toDouble() > 0,
+                                "Degenerate seam allowance contour.");
+                    }
+                    continue;
+                }
+                row.remove("state_token");
+                row.insert("id", static_cast<double>(id));
+                row.insert("name", entry.toObject().value("name"));
+                row.insert("draft_block", doc->getToolDraftBlockName(id));
+                row.insert("width", piece.GetSAWidth());
+                row.insert("seam_allowance", piece.hasSeamAllowance());
+                row.insert("built_in", piece.hasSeamAllowanceBuiltIn());
+                bytes += QJsonDocument(row).toJson(QJsonDocument::Compact).size();
+                require(bytes <= 12 * 1024 * 1024, "Snapshot too large. Request individual pieces with get_piece.");
+                pieces.append(row);
+            }
+            catch (const VException &error)
+            {
+                if (!validate)
+                {
+                    throw;
+                }
+                issues.append(QStringLiteral("Piece %1: %2").arg(id).arg(error.ErrorMessage()));
+            }
+            catch (const std::exception &error)
+            {
+                if (!validate)
+                {
+                    throw;
+                }
+                issues.append(QStringLiteral("Piece %1: %2").arg(id).arg(error.what()));
+            }
+        }
+        if (validate)
+        {
+            return {{"state_token", token},
+                    {"valid", issues.isEmpty()},
+                    {"issues", issues},
+                    {"piece_count", static_cast<int>(list.size())}};
+        }
+        auto result = summary();
+        result.insert("pieces", pieces);
+        result.insert("selection", execute("get_selection", {}).value("selection"));
+        result.insert("measurements", QJsonObject{{"path", measurementsPath()},
+                                                  {"attached", !measurementsPath().isEmpty()},
+                                                  {"needs_sync", m_window->m_changes}});
+        QJsonArray variables;
+        for (const auto &variable : execute("list_variables", {}).value("variables").toArray())
+        {
+            if (variable.toObject().value("name").toString().startsWith('#'))
+            {
+                variables.append(variable);
+            }
+        }
+        result.insert("variables", variables);
+        return result;
     }
     if (method == "get_pattern_xml")
     {
@@ -905,9 +1152,9 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
     {
         const auto id = static_cast<quint32>(integerArgument(arguments, "id", 0, 2147483647));
         auto element = elementWithId(*doc, id);
-        if (element.isNull() && objects->contains(id))
+        if (element.isNull() && objects.contains(id))
         {
-            element = elementWithId(*doc, objects->value(id)->getIdTool());
+            element = elementWithId(*doc, objects.value(id)->getIdTool());
         }
         require(!element.isNull(), "Unknown document element ID.");
         QDomDocument fragment;
@@ -918,9 +1165,9 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                            {"tag", element.tagName()},
                            {"attributes", attributesJson(element)},
                            {"xml", fragment.toString()}};
-        if (objects->contains(id))
+        if (objects.contains(id))
         {
-            result.insert("geometry", objectJson(id, objects->value(id)));
+            result.insert("geometry", objectJson(id, objects.value(id)));
         }
         return result;
     }
@@ -929,12 +1176,12 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
         const int offset = integerArgument(arguments, "offset", 0, 10000000);
         const int limit = integerArgument(arguments, "limit", 100, 200);
         require(limit > 0, "limit must be positive.");
-        auto ids = objects->keys();
+        auto ids = objects.keys();
         std::sort(ids.begin(), ids.end());
         QJsonArray result;
         for (int i = offset; i < ids.size() && i < offset + limit; ++i)
         {
-            const auto object = objects->value(ids.at(i));
+            const auto object = objects.value(ids.at(i));
             auto entry = objectJson(ids.at(i), object);
             entry.insert("draft_block", doc->getToolDraftBlockName(object->getIdTool()));
             result.append(entry);
@@ -967,8 +1214,8 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
         QJsonArray result;
         for (auto id : ids)
         {
-            result.append(objects->contains(id) ? objectJson(id, objects->value(id))
-                                                : QJsonObject{{"tool_id", static_cast<double>(id)}});
+            result.append(objects.contains(id) ? objectJson(id, objects.value(id))
+                                               : QJsonObject{{"tool_id", static_cast<double>(id)}});
         }
         return {{"state_token", token}, {"selection", result}};
     }
@@ -1104,7 +1351,7 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                 auto element = candidate.createElement(tag);
                 if (QString(tag) == "version")
                 {
-                    element.appendChild(candidate.createTextNode("0.7.6"));
+                    element.appendChild(candidate.createTextNode(VPatternConverter::PatternMaxVerStr));
                 }
                 if (QString(tag) == "unit")
                 {
@@ -1161,6 +1408,7 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
         }
         if (arguments.value("mode") == QJsonValue("piece"))
         {
+            require(!data->DataPieces()->isEmpty(), "Create a piece before switching to Piece mode.");
             m_window->showPieceMode(true);
         }
         auto *view = qApp->getSceneView();
@@ -1544,6 +1792,8 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                 active = piece.parentNode().parentNode().toElement();
             }
             edited_piece = piece.attribute("id").toUInt();
+            const auto piece_data =
+                method == "create_piece" ? *data : VAbstractPattern::getTool(edited_piece)->getData();
             QSet<quint32> old_nodes;
             if (method == "delete_piece" || arguments.contains("nodes") && method == "update_piece")
             {
@@ -1559,53 +1809,7 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
             }
             else if (method == "set_seam_allowance")
             {
-                if (arguments.contains("enabled"))
-                {
-                    piece.setAttribute("seamAllowance", arguments.value("enabled").toBool() ? "true" : "false");
-                }
-                if (arguments.contains("built_in"))
-                {
-                    piece.setAttribute("seamAllowanceBuiltIn", arguments.value("built_in").toBool() ? "true" : "false");
-                }
-                if (arguments.contains("width"))
-                {
-                    piece.setAttribute("width", arguments.value("width").toString());
-                }
-                Calculator width_calculator;
-                const auto current_width =
-                    width_calculator.EvalFormula(data->DataVariables(), piece.attribute("width", "0"));
-                require(std::isfinite(current_width) && current_width >= 0,
-                        "Seam allowance width must be finite and non-negative.");
-                VContainer formula_data(*data);
-                formula_data.AddVariable(currentSeamAllowance,
-                                         new CustomVariable(&formula_data, currentSeamAllowance, 0, current_width,
-                                                            QString::number(current_width, 'g', 17), true));
-                for (const auto &entry : arguments.value("nodes").toArray())
-                {
-                    const auto row = entry.toObject();
-                    QDomElement target;
-                    for (auto node = piece.firstChildElement("nodes").firstChildElement("node"); !node.isNull();
-                         node = node.nextSiblingElement("node"))
-                    {
-                        if (node.attribute("idObject").toInt() == row.value("node_id").toInt())
-                        {
-                            target = node;
-                        }
-                    }
-                    require(!target.isNull(), "Seam-allowance node does not belong to this piece.");
-                    for (const auto &key : {"before", "after"})
-                    {
-                        if (row.contains(key))
-                        {
-                            Calculator calculator;
-                            const auto value =
-                                calculator.EvalFormula(formula_data.DataVariables(), row.value(key).toString());
-                            require(std::isfinite(value) && value >= 0,
-                                    "Node seam allowance must be finite and non-negative.");
-                            target.setAttribute(key, row.value(key).toString());
-                        }
-                    }
-                }
+                stageSeamAllowance(piece, arguments);
             }
             else
             {
@@ -1633,8 +1837,8 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                     {
                         const auto row = entry.toObject();
                         const auto id = static_cast<quint32>(row.value("object_id").toInt());
-                        require(objects->contains(id), "Unknown contour object.");
-                        const auto object = objects->value(id);
+                        require(objects.contains(id), "Unknown contour object.");
+                        const auto object = objects.value(id);
                         require(object->getMode() == Draw::Calculation &&
                                     doc->getToolDraftBlockName(object->getIdTool()) == active.attribute("name"),
                                 "Contour objects must belong to this draft block's construction.");
@@ -1707,7 +1911,7 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
             if (method != "delete_piece")
             {
                 Calculator calculator;
-                const auto width = calculator.EvalFormula(data->DataVariables(), piece.attribute("width", "0"));
+                const auto width = calculator.EvalFormula(piece_data.DataVariables(), piece.attribute("width", "0"));
                 require(std::isfinite(width) && width >= 0, "Seam allowance width must be finite and non-negative.");
             }
             // Retain shared nodes; remove only nodes with no other XML references.
@@ -1750,64 +1954,35 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
         {
             candidate = parseXml(arguments.value("xml").toString().toUtf8());
         }
-        else if (method == "set_variable" || method == "delete_variable")
+        else if (method == "batch_edit")
         {
-            const auto name = arguments.value("name").toString();
-            require(name.startsWith('#') && QRegularExpression(NameRegExp()).match(name.mid(1)).hasMatch(),
-                    "Custom variable names begin with # and use valid identifiers.");
-            auto variables = root.firstChildElement("variables");
-            if (variables.isNull())
+            const auto operations = arguments.value("operations").toArray();
+            require(!operations.isEmpty() && operations.size() <= 64, "Expected 1 to 64 operations.");
+            for (int i = 0; i < operations.size(); ++i)
             {
-                variables = candidate.createElement("variables");
-                root.insertBefore(variables, root.firstChildElement("draftBlock"));
-            }
-            QDomElement variable;
-            for (auto node = variables.firstChildElement("variable"); !node.isNull();
-                 node = node.nextSiblingElement("variable"))
-            {
-                if (node.attribute("name") == name)
+                const auto operation = operations.at(i).toObject();
+                const auto args = operation.value("arguments");
+                require(args.isObject() && !args.toObject().contains("state_token"), "Invalid batch arguments.");
+                try
                 {
-                    variable = node;
+                    stageDocumentChange(candidate, active, operation.value("tool").toString(), args.toObject());
+                }
+                catch (const std::runtime_error &error)
+                {
+                    throw std::runtime_error(
+                        QStringLiteral("operations[%1]: %2").arg(i).arg(error.what()).toStdString());
                 }
             }
-            if (method == "delete_variable")
+            if (arguments.value("dry_run").toBool())
             {
-                require(!variable.isNull(), "Unknown custom variable.");
-                variables.removeChild(variable);
-            }
-            else
-            {
-                if (variable.isNull())
-                {
-                    variable = candidate.createElement("variable");
-                    variable.setAttribute("name", name);
-                    variable.setAttribute("description", "");
-                    variables.appendChild(variable);
-                }
-                variable.setAttribute("formula", arguments.value("formula").toString());
-                if (arguments.contains("description"))
-                {
-                    variable.setAttribute("description", arguments.value("description").toString());
-                }
+                validateDocument(candidate.toByteArray(), qApp->getFilePath());
+                return {{"state_token", token}, {"dry_run", true}, {"valid", true}, {"applied_count", 0}};
             }
         }
-        else if (method == "update_object" || method == "delete_object")
+        else if (method == "set_variable" || method == "delete_variable" || method == "update_object" ||
+                 method == "delete_object" || method == "create_tool")
         {
-            auto element = elementWithId(candidate, static_cast<quint32>(arguments.value("id").toInt()));
-            require(!element.isNull(), "Unknown element ID.");
-            if (method == "delete_object")
-            {
-                element.parentNode().removeChild(element);
-            }
-            else
-            {
-                const auto attrs = arguments.value("attributes").toObject();
-                require(!attrs.contains("id"), "Use a complete document transaction to change IDs.");
-                for (auto entry = attrs.begin(); entry != attrs.end(); ++entry)
-                {
-                    element.setAttribute(entry.key(), entry.value().toString());
-                }
-            }
+            stageDocumentChange(candidate, active, method, arguments);
         }
         else if (method == "add_draft_block")
         {
@@ -1852,25 +2027,13 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                 next_active = new_name;
             }
         }
-        else if (method == "create_tool")
-        {
-            auto fragment = parseXml(arguments.value("xml").toString().toUtf8());
-            auto element = candidate.importNode(fragment.documentElement(), true).toElement();
-            if (!element.hasAttribute("id"))
-            {
-                element.setAttribute("id", freshId(candidate));
-            }
-            auto section = active.firstChildElement(arguments.value("section").toString());
-            require(!section.isNull(), "Unknown or absent draft-block section.");
-            section.appendChild(element);
-        }
         else if (method == "create_line" || method == "create_curve" || method == "create_arc")
         {
             const auto require_point = [&](const QString &key)
             {
                 const auto id = static_cast<quint32>(arguments.value(key).toInt());
-                require(objects->contains(id) && objects->value(id)->getType() == GOType::Point &&
-                            doc->getToolDraftBlockName(objects->value(id)->getIdTool()) ==
+                require(objects.contains(id) && objects.value(id)->getType() == GOType::Point &&
+                            doc->getToolDraftBlockName(objects.value(id)->getIdTool()) ==
                                 doc->getActiveDraftBlockName(),
                         "Point must belong to the active draft block.");
                 return id;
@@ -1920,6 +2083,12 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
         }
         const auto label = arguments.value("label").toString(QStringLiteral("MCP: ") + method);
         commitDocument(candidate.toByteArray(), label);
+        if (method == "batch_edit")
+        {
+            auto result = summary();
+            result.insert("applied_count", static_cast<int>(arguments.value("operations").toArray().size()));
+            return result;
+        }
         if (!next_active.isEmpty())
         {
             m_window->changeDraftBlockGlobally(next_active);
@@ -1940,8 +2109,8 @@ QJsonObject McpBridge::execute(const QString &method, const QJsonObject &argumen
                 QRegularExpression(NameRegExp()).match(name).hasMatch() && VContainer::IsUnique(name),
             "Point name must be valid and unique.");
     const int base_id = integerArgument(arguments, QStringLiteral("base_point_id"), 0, 2147483647);
-    require(base_id > 0 && objects->contains(static_cast<quint32>(base_id)), "Unknown base point.");
-    const auto base = objects->value(static_cast<quint32>(base_id));
+    require(base_id > 0 && objects.contains(static_cast<quint32>(base_id)), "Unknown base point.");
+    const auto base = objects.value(static_cast<quint32>(base_id));
     require(base->getType() == GOType::Point && base->getMode() == Draw::Calculation &&
                 doc->getToolDraftBlockName(base->getIdTool()) == doc->getActiveDraftBlockName(),
             "Base point must belong to the active draft block.");

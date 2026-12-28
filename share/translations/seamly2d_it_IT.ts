@@ -5495,6 +5495,10 @@ Il programma viene fornito così com&apos;è, senza alcuna garanzia di alcun tip
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Enable MCP at startup</source>
+        <translation>Attiva MCP all’avvio</translation>
+    </message>
+    <message>
         <source>Enable MCP</source>
         <translation>Attiva MCP</translation>
     </message>

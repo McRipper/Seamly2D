@@ -4,3 +4,9 @@
 command = "/Applications/Seamly2D.app/Contents/MacOS/seamly2d-mcp"
 args = ["--socket", "/absolute/path/to/Seamly2D/build/mcp-runtime/app.sock"]
 tool_timeout_sec = 90
+# Allow reads and navigation. Ask before editing the pattern or opening a measurements file.
+default_tools_approval_mode = "writes"
+tools.set_view.approval_mode = "approve"
+tools.set_selection.approval_mode = "approve"
+tools.set_active_draft_block.approval_mode = "approve"
+tools.get_measurements_file.approval_mode = "prompt"

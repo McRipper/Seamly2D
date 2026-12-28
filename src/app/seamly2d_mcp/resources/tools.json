@@ -128,8 +128,8 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
-      "idempotentHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
       "openWorldHint": false
     }
   },
@@ -178,8 +178,8 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
-      "idempotentHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
       "openWorldHint": false
     }
   },
@@ -340,7 +340,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -377,7 +377,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -438,7 +438,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -487,7 +487,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -529,7 +529,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -770,8 +770,8 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
-      "idempotentHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
       "openWorldHint": false
     }
   },
@@ -817,7 +817,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -1118,7 +1118,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": true
     }
@@ -1484,7 +1484,7 @@
     },
     "annotations": {
       "readOnlyHint": false,
-      "destructiveHint": true,
+      "destructiveHint": false,
       "idempotentHint": false,
       "openWorldHint": false
     }
@@ -1649,6 +1649,199 @@
       "required": [
         "state_token",
         "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "get_pattern_snapshot",
+    "description": "Read summary, custom variables, measurement link, pieces and named internal paths with lengths. Optional geometry adds seam and cut outlines plus internal polylines in document units for downstream fitting. Page through construction objects with list_objects.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "include_geometry": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "validate_pattern",
+    "description": "Validate the current pattern on a private copy and inspect finite, non-degenerate piece contours and seam allowances. Returns valid and issues. Does not check garment fit.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "compare_seams",
+    "description": "Compare summed lengths in document units. For each segment use piece_id alone for a complete seam, add path_id for a named internal path, or use from_node_id and to_node_id for a forward span along the contour between modeling points. Use get_pattern_snapshot and get_piece to discover IDs. Delta is left minus right.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "piece_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "path_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "from_node_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "to_node_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "piece_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "right": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "piece_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "path_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "from_node_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "to_node_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              }
+            },
+            "required": [
+              "piece_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "left",
+        "right",
+        "tolerance"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "batch_edit",
+    "description": "Apply 1-64 ordered edits to one private XML copy in Draft mode, validate together, commit as one undo step. Specify state_token only at the top level. No file writes or nested batches. Use dry_run to validate without changing the open pattern.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state_token": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "description": "Latest state_token from a read tool; refresh after edits or stale-state errors."
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "properties": {
+              "tool": {
+                "type": "string",
+                "enum": [
+                  "set_variable",
+                  "delete_variable",
+                  "update_object",
+                  "delete_object",
+                  "create_tool",
+                  "set_seam_allowance"
+                ]
+              },
+              "arguments": {
+                "type": "object",
+                "description": "Same arguments as the named tool, without state_token."
+              }
+            },
+            "required": [
+              "tool",
+              "arguments"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dry_run": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "state_token",
+        "operations"
       ],
       "additionalProperties": false
     },

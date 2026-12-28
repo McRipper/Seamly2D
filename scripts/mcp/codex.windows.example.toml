@@ -3,6 +3,12 @@
 [mcp_servers.seamly2d]
 command = 'C:\Program Files\Seamly2D\seamly2d-mcp.exe'
 tool_timeout_sec = 90
+# Allow reads and navigation. Ask before editing the pattern or opening a measurements file.
+default_tools_approval_mode = "writes"
+tools.set_view.approval_mode = "approve"
+tools.set_selection.approval_mode = "approve"
+tools.set_active_draft_block.approval_mode = "approve"
+tools.get_measurements_file.approval_mode = "prompt"
 
 # The default pipe is shared automatically by the app and companion for this user.
 # To use a custom pipe, set the same SEAMLY_MCP_SOCKET in both processes, or add:

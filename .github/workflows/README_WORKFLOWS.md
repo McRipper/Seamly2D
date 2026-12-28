@@ -13,10 +13,10 @@ Upload EXE with archive: false (prevents GH's automatic wrap of .exe's in .zip f
 Download EXE → Run installer
 
 - [CI](ci.yml): Linux tests and Linux/macOS/Windows builds run in parallel on PRs.
-- Pushes to `develop`/`feat-*` build artifacts. Monday 01:30 UTC and manual runs on `develop` publish releases.
+- Pushes to `develop`, `feat-*` and `feat/**` build artifacts. Pushes to `feat/**` also run the full Linux test suite. macOS and Windows x64 run the native MCP tests against the deployed binaries. Both Windows builds check for the companion before packaging. Monday 01:30 UTC and manual runs on `develop` publish releases.
 - macOS and Windows builds are signed when signing secrets are available. Fork PR builds are unsigned.
 - [Weblate](auto-merge-weblate.yml): automatic approval/merge; Linux tests only, no artifacts.
-- [Doxygen](builddocs.yml): manual runs build Doxygen 1.9.6 docs and deploys them to `gh-pages` under `docs/`. The [CI](ci.yml) `document` job runs the same steps on pushes, scheduled runs, and release runs.
+- Manual [Doxygen](builddocs.yml) runs build Doxygen 1.9.6 docs and deploy them to `gh-pages` under `docs/`. The [CI](ci.yml) `document` job runs the same steps on pushes to `develop` and `feat-*`, scheduled runs and release runs. Branches matching `feat/**` only build and test on push.
 - [Actions Storage Cleanup](actions-cleanup.yml): Sunday 00:00 UTC and manual runs delete completed workflow runs, with their logs and artifacts, older than 90 days. One run deletes at most 900 runs.
 
 For integration testing, see the [PR template](../PULL_REQUEST_TEMPLATE.md).

@@ -7,7 +7,9 @@ Use the Seamly2D MCP tools for the requested pattern work. The app must be open
 with its local bridge enabled. If connection fails, report the needed setup;
 do not substitute clicks or edit the saved file behind the open application.
 
-Read `get_pattern_summary` first. Lengths use its document unit. Coordinates
+Start with `get_pattern_summary` or `get_pattern_snapshot`. The snapshot includes
+custom variables, pieces and internal path IDs. Use `include_geometry` only when
+you need sampled coordinates and node IDs. Lengths use the document unit. Coordinates
 increase right/down; angles are counterclockwise, so 90 points up. Formula strings
 use internal English identifiers and decimal dots regardless of the UI locale.
 Read `list_variables` and evaluate uncertain formulas before creating geometry.
@@ -25,6 +27,14 @@ internal paths, groups, images or metadata, read
 Use `create_piece`, `get_piece`, `update_piece`, `delete_piece` and
 `set_seam_allowance` for pieces and margins. Contours reference calculation IDs;
 per-node margins reference modeling `node_id`s from `get_piece`.
+
+Use `batch_edit` in Draft mode for coordinated edits. Put the token at the top
+level, supply ordered tool/arguments pairs and use a descriptive undo label.
+For uncertain changes, inspect a `dry_run` before committing. After editing,
+run `validate_pattern` and check matching sewing lines with `compare_seams`.
+Specify a tolerance in document units and account for intended ease. Compare
+explicit internal sewing paths by piece_id and path_id, or use a pair of point
+node IDs in contour order. A successful check alone cannot establish fit.
 
 Read `get_measurements_file` before `write_measurements_file`; existing files
 require their latest `file_token` and `overwrite=true`. File writes persist and

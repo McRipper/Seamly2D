@@ -180,6 +180,25 @@ PatternPieceTool *PatternPieceTool::Create(quint32 id, VPiece newPiece, QString 
         data->AddVariable(currentSeamAllowance, new CustomVariable(data, currentSeamAllowance, 0, calcWidth,
                                                                width, true, tr("Current seam allowance")));
 
+        // In the isolated validator, reject invalid widths before the normal
+        // rendering code can substitute defaults or clamp negative values.
+        if (qEnvironmentVariableIsSet("SEAMLY_MCP_VALIDATE"))
+        {
+            if (calcWidth < 0)
+            {
+                throw VException(QStringLiteral("Seam allowance width must be non-negative."));
+            }
+            for (const auto &node : newPiece.GetPath().getNodes())
+            {
+                for (auto formula : {node.GetFormulaSABefore(), node.GetFormulaSAAfter()})
+                {
+                    if (!formula.isEmpty() && formula != currentSeamAllowance && CheckFormula(id, formula, data) < 0)
+                    {
+                        throw VException(QStringLiteral("Node seam allowance must be non-negative."));
+                    }
+                }
+            }
+        }
         data->UpdatePiece(id, newPiece);
         if (parse != Document::FullParse)
         {

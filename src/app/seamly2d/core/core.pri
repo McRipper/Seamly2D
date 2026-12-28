@@ -4,6 +4,7 @@
 HEADERS += \
     $$PWD/../../mcp_local.h \
     $$PWD/mcp_bridge.h \
+    $$PWD/mcp_geometry.h \
     $$PWD/mcp_measurements.h \
     $$PWD/application_2d.h \
     $$PWD/command_line.h \
@@ -13,6 +14,7 @@ HEADERS += \
 
 SOURCES += \
     $$PWD/mcp_bridge.cpp \
+    $$PWD/mcp_geometry.cpp \
     $$PWD/mcp_measurements.cpp \
     $$PWD/mcp_toolbar.cpp \
     $$PWD/application_2d.cpp \

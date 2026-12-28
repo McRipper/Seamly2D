@@ -34,8 +34,9 @@ try {
         Where-Object { $_.Extension -in '.exe', '.dll' })
     $payloadNames = $payload.Name
     if ($payloadNames -notcontains 'seamly2d.exe' -or $payloadNames -notcontains 'seamlyme.exe' -or
+        -not (Test-Path -LiteralPath (Join-Path $stageDirectory 'seamly2d-mcp.exe') -PathType Leaf) -or
         -not ($payloadNames -like 'xerces-c_*.dll')) {
-        throw 'The payload must include Seamly2D, SeamlyMe, and the Xerces DLL.'
+        throw 'The payload must include Seamly2D, the MCP companion, SeamlyMe, and the Xerces DLL.'
     }
 
     if ($useAzure) {

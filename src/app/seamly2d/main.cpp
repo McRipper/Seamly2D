@@ -197,7 +197,9 @@ int main(int argc, char *argv[])
     {
         auto *bridge = new McpBridge(&window);
         window.setMcpBridge(bridge);
-        if (!mcp_socket.isEmpty() && !bridge->start(mcp_socket))
+        const bool start_mcp = qApp->Seamly2DSettings()->value("mcp/autoStart", false).toBool();
+        if ((!mcp_socket.isEmpty() && !bridge->start(mcp_socket)) ||
+            (mcp_socket.isEmpty() && start_mcp && !bridge->startDefault()))
         {
             qWarning() << "MCP bridge disabled:" << bridge->errorString();
         }

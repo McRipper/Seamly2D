@@ -15,7 +15,9 @@
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
+#include <QSettings>
 #include <QTest>
+#include <algorithm>
 #include <cmath>
 #include <memory>
 #include <stdexcept>
@@ -171,7 +173,7 @@ public:
     QString pattern_path, error;
 
     /** @brief Launch the GUI with private files, settings, logs and an explicit endpoint. */
-    bool launch(const QString &app, const QByteArray &xml, const QString &socket)
+    bool launch(const QString &app, const QByteArray &xml, const QString &socket, bool auto_start = false)
     {
         if (!directory.isValid())
         {
@@ -197,7 +199,17 @@ public:
         settings.close();
         auto environment = QProcessEnvironment::systemEnvironment();
         environment.insert("SEAMLY_DATA_DIR", directory.filePath("state"));
-        environment.insert("SEAMLY_MCP_SOCKET", socket);
+        if (auto_start)
+        {
+            environment.remove("SEAMLY_MCP_SOCKET");
+            QSettings preferences(settings.fileName(), QSettings::IniFormat);
+            preferences.setValue("mcp/socketPath", socket);
+            preferences.setValue("mcp/autoStart", true);
+        }
+        else
+        {
+            environment.insert("SEAMLY_MCP_SOCKET", socket);
+        }
         environment.insert("QT_QPA_PLATFORM", "offscreen");
         environment.insert("QT_LOGGING_RULES", "*.warning=false");
 #ifdef Q_OS_MAC
@@ -222,10 +234,10 @@ public:
     }
 
     /** @brief Launch an isolated GUI, wait for its listener and initialize its MCP client. */
-    bool start(const QString &app, const QByteArray &xml, const QString &endpoint = {})
+    bool start(const QString &app, const QByteArray &xml, const QString &endpoint = {}, bool auto_start = false)
     {
         const auto socket = endpoint.isEmpty() ? testSocketPath(directory.path()) : endpoint;
-        if (!launch(app, xml, socket))
+        if (!launch(app, xml, socket, auto_start))
         {
             return false;
         }
@@ -322,6 +334,10 @@ private slots:
     void piecesAndSeamAllowances_data();
     /** @brief Verify piece contours, seam allowances, history and export. */
     void piecesAndSeamAllowances();
+    /** @brief Inspect and edit a piece from a later draft block without switching blocks. */
+    void inactiveDraftBlock();
+    /** @brief Match an internal path to a boundary span in millimetres. */
+    void sewingLines();
     /** @brief Verify modern request metadata, capabilities and catalog isolation. */
     void modernProtocol();
     /** @brief Verify skill discovery, resource integrity and allowed resource paths. */
@@ -361,14 +377,28 @@ void McpTest::lifecycle()
     const auto tools =
         server.handle(request("tools/list")).toObject().value("result").toObject().value("tools").toArray();
     QCOMPARE(tools.size(), McpServer::tools().size());
-    QVERIFY(tools.size() >= 30);
+    QCOMPARE(tools.size(), 50);
+    QSet<QString> names;
+    int reads = 0;
     for (const auto &tool : tools)
     {
-        if (tool.toObject().value("name") == QJsonValue("create_point"))
+        const auto name = tool.toObject().value("name").toString();
+        QVERIFY(!name.isEmpty() && !names.contains(name));
+        names.insert(name);
+        const auto annotations = tool.toObject().value("annotations").toObject();
+        reads += annotations.value("readOnlyHint").toBool();
+        if (name == "create_point" || name == "set_view" || name == "set_selection" || name == "set_active_draft_block")
         {
-            QVERIFY(!tool.toObject().value("annotations").toObject().value("readOnlyHint").toBool());
+            QCOMPARE(annotations.value("readOnlyHint"), QJsonValue(false));
+            QCOMPARE(annotations.value("destructiveHint"), QJsonValue(false));
+        }
+        if (name == "batch_edit")
+        {
+            QCOMPARE(annotations.value("readOnlyHint"), QJsonValue(false));
+            QCOMPARE(annotations.value("destructiveHint"), QJsonValue(true));
         }
     }
+    QCOMPARE(reads, 18);
     QCOMPARE(server.handle(request("initialize", initializeParams()))
                  .toObject()
                  .value("error")
@@ -407,6 +437,26 @@ void McpTest::invalidArguments_data()
     QTest::newRow("unknown") << QString("missing") << QJsonValue(QJsonObject{});
     QTest::newRow("short-token") << QString("undo") << QJsonValue(QJsonObject{{"state_token", "short"}});
     QTest::newRow("array") << QString("get_selection") << QJsonValue(QJsonArray{});
+    const QString token(64, 'a');
+    const auto batch = [&token](const QJsonArray &operations)
+    {
+        return QJsonValue(QJsonObject{{"state_token", token}, {"operations", operations}});
+    };
+    QTest::newRow("empty-batch") << QString("batch_edit") << batch({});
+    QTest::newRow("nested-batch") << QString("batch_edit")
+                                  << batch({QJsonObject{{"tool", "batch_edit"}, {"arguments", QJsonObject{}}}});
+    QTest::newRow("batch-save") << QString("batch_edit")
+                                << batch({QJsonObject{{"tool", "save_pattern"}, {"arguments", QJsonObject{}}}});
+    QTest::newRow("batch-invalid-child") << QString("batch_edit")
+                                         << batch({QJsonObject{{"tool", "set_variable"},
+                                                               {"arguments", QJsonObject{{"name", "#x"}}}}});
+    QTest::newRow("batch-child-token") << QString("batch_edit")
+                                       << batch({QJsonObject{
+                                              {"tool", "delete_object"},
+                                              {"arguments", QJsonObject{{"id", 1}, {"state_token", token}}}}});
+    QTest::newRow("empty-seam") << QString("compare_seams")
+                                << QJsonValue(
+                                       QJsonObject{{"left", QJsonArray{}}, {"right", QJsonArray{}}, {"tolerance", 0}});
 }
 
 void McpTest::invalidArguments()
@@ -543,6 +593,19 @@ void McpTest::bridgeTransport()
             QCOMPARE(result.value("structuredContent").toObject(), (QJsonObject{{"ok", true}}));
         }
     }
+    listener.close();
+    // A listener can reappear while the client is waiting. No duplicate call
+    // should be sent if it then closes before returning the reply.
+    client.send(request("tools/call", {{"name", "get_selection"}}, 20));
+    QTest::qWait(100);
+    QVERIFY2(listener.listen(path), qPrintable(listener.errorString()));
+    QVERIFY(listener.hasPendingConnections() || listener.waitForNewConnection(3000));
+    std::unique_ptr<QLocalSocket> dropped(listener.nextPendingConnection());
+    QVERIFY(dropped->canReadLine() || dropped->waitForReadyRead(3000));
+    QCOMPARE(QJsonDocument::fromJson(dropped->readLine()).object().value("method"), QJsonValue("get_selection"));
+    dropped->abort();
+    QCOMPARE(client.receive().value("result").toObject().value("isError"), QJsonValue(true));
+    QVERIFY(!listener.hasPendingConnections());
     listener.close();
     const auto failed = client.call(QStringLiteral("get_selection"));
     QCOMPARE(failed.value("isError"), QJsonValue(true));
@@ -698,7 +761,8 @@ void McpTest::connectionStatus()
         QSKIP("Set SEAMLY_MCP_TEST_APP to run against the built Qt app.");
     }
     ApplicationSession session;
-    QVERIFY2(session.start(app, fixture), qPrintable(session.error));
+    // The opt-in preference must work without SEAMLY_MCP_SOCKET.
+    QVERIFY2(session.start(app, fixture, {}, true), qPrintable(session.error));
     const auto path = testSocketPath(session.directory.path());
     const auto clients = [&path]()
     {
@@ -771,6 +835,16 @@ void McpTest::applicationIntegration()
     QCOMPARE(summary.value("active_draft_block").toString(), QStringLiteral("MCP test"));
     QCOMPARE(summary.value("unit").toString(), QStringLiteral("cm"));
     QCOMPARE(summary.value("object_count").toInt(), 1);
+    // The GUI upgrades the older fixture in memory. The standalone server must serve that exact schema.
+    const auto schema = data(client.call("get_pattern_schema"));
+    const auto version = schema.value("version").toString();
+    QVERIFY(!version.isEmpty());
+    const auto schema_path = QStringLiteral("../../libs/ifc/schema/pattern/v%1.xsd").arg(version);
+    QFile schema_file(QFINDTESTDATA(schema_path));
+    QVERIFY(schema_file.open(QIODevice::ReadOnly));
+    QCOMPARE(schema.value("xsd").toString(), QString::fromUtf8(schema_file.readAll()));
+    const auto version_tag = QStringLiteral("<version>%1</version>").arg(version);
+    QVERIFY(data(client.call("get_pattern_xml")).value("xml").toString().contains(version_tag));
     const auto original = data(client.call(QStringLiteral("list_objects"))).value("objects").toArray();
     QCOMPARE(original.at(0).toObject().value("x").toDouble(), 10.0);
     QCOMPARE(original.at(0).toObject().value("y").toDouble(), 20.0);
@@ -833,6 +907,15 @@ void McpTest::applicationIntegration()
     QCOMPARE(data(client.call("evaluate_formula", {{"formula", "#testLength*2"}})).value("value").toDouble(), 20.0);
     const auto variable_reply = edit("set_variable", {{"name", "#extra"}, {"formula", "#testLength/2"}});
     QVERIFY2(expect_success(variable_reply), qPrintable(QString::fromUtf8(QJsonDocument(variable_reply).toJson())));
+    const auto variables = data(client.call("list_variables")).value("variables").toArray();
+    QVERIFY(std::any_of(variables.begin(), variables.end(),
+                        [](const QJsonValue &entry)
+                        {
+                            const auto variable = entry.toObject();
+                            return variable.value("name") == QJsonValue("#extra") &&
+                                   variable.value("value") == QJsonValue(5.0) &&
+                                   variable.value("formula") == QJsonValue("#testLength/2");
+                        }));
     QCOMPARE(data(client.call("evaluate_formula", {{"formula", "#extra"}})).value("value").toDouble(), 5.0);
     const auto before_invalid = current_token();
     QCOMPARE(edit("set_variable", {{"name", "#extra"}, {"formula", "missing_variable"}}).value("isError"),
@@ -841,6 +924,9 @@ void McpTest::applicationIntegration()
     QVERIFY(expect_success(edit("undo")));
     QCOMPARE(client.call("evaluate_formula", {{"formula", "#extra"}}).value("isError"), QJsonValue(true));
     QVERIFY(expect_success(edit("redo")));
+    QVERIFY(expect_success(edit("delete_variable", {{"name", "#extra"}})));
+    QCOMPARE(client.call("evaluate_formula", {{"formula", "#extra"}}).value("isError"), QJsonValue(true));
+    QVERIFY(expect_success(edit("undo")));
     auto b = edit("create_point", {{"name", "B"}, {"base_point_id", 1}, {"length", "#extra"}, {"angle", "0"}});
     QVERIFY2(expect_success(b), qPrintable(QString::fromUtf8(QJsonDocument(b).toJson())));
     const int b_id = data(b).value("object").toObject().value("id").toInt();
@@ -883,6 +969,7 @@ void McpTest::applicationIntegration()
     QVERIFY(expect_success(edit("set_selection", {{"ids", QJsonArray{b_id}}})));
     QVERIFY(!data(client.call("get_selection")).value("selection").toArray().isEmpty());
     QVERIFY(expect_success(edit("set_view", {{"fit", true}, {"scale", 1.0}})));
+    QCOMPARE(edit("set_view", {{"mode", "piece"}}).value("isError"), QJsonValue(true));
     const auto preview = data(client.call("get_preview"));
     QVERIFY(QByteArray::fromBase64(preview.value("svg_base64").toString().toLatin1()).contains("<svg"));
     for (const auto &format : {"svg", "png", "pdf"})
@@ -929,6 +1016,7 @@ void McpTest::applicationIntegration()
     QVERIFY2(expect_success(fresh), qPrintable(QString::fromUtf8(QJsonDocument(fresh).toJson())));
     QCOMPARE(data(fresh).value("unit"), QJsonValue("mm"));
     QCOMPARE(data(fresh).value("object_count").toInt(), 1);
+    QVERIFY(data(client.call("get_pattern_xml")).value("xml").toString().contains(version_tag));
     QCOMPARE(edit("close_pattern").value("isError"), QJsonValue(true));
     QVERIFY(expect_success(edit("close_pattern", {{"discard_changes", true}})));
 
@@ -980,9 +1068,9 @@ void McpTest::advancedOperations_data()
         "</operation>";
     QTest::newRow("rotate") << operation.arg("type=\"rotation\" center=\"1\" angle=\"90\"")
                             << QJsonObject{{"angle", "180"}} << points(0, -10, 10, -10) << points(-10, 0, -10, -10);
-    // Also cover the explicit rotation origin when combining move and rotate.
+    // The pivot follows the move to (5, 0), even when it is outside the source selection.
     QTest::newRow("move") << operation.arg("type=\"moving\" center=\"1\" angle=\"0\" length=\"5\" rotationAngle=\"0\"")
-                          << QJsonObject{{"rotationAngle", "90"}} << points(15, 0, 15, 10) << points(0, -15, 10, -15);
+                          << QJsonObject{{"rotationAngle", "90"}} << points(15, 0, 15, 10) << points(5, -10, 15, -10);
     QTest::newRow("mirror-line") << operation.arg("type=\"flippingByLine\" p1Line=\"1\" p2Line=\"4\"")
                                  << QJsonObject{{"p2Line", "2"}} << points(-10, 0, -10, 10) << points(10, 0, 10, -10);
     QTest::newRow("mirror-axis") << operation.arg("type=\"flippingByAxis\" center=\"1\" axisType=\"1\"")
@@ -1438,6 +1526,11 @@ void McpTest::piecesAndSeamAllowances()
     QCOMPARE(data(reply).value("nodes").toArray().at(0).toObject().value("before"),
              QJsonValue("CurrentSeamAllowance*2"));
     const auto unchanged = data(client.call("get_pattern_summary")).value("state_token");
+    QCOMPARE(edit("set_seam_allowance",
+                  {{"id", piece},
+                   {"nodes", QJsonArray{QJsonObject{{"node_id", node}, {"before", "-CurrentSeamAllowance"}}}}})
+                 .value("isError"),
+             QJsonValue(true));
     QCOMPARE(edit("set_seam_allowance", {{"id", piece}, {"width", "-1"}}).value("isError"), QJsonValue(true));
     QCOMPARE(edit("set_seam_allowance", {{"id", piece}, {"width", "unknown_formula"}}).value("isError"),
              QJsonValue(true));
@@ -1481,6 +1574,188 @@ void McpTest::piecesAndSeamAllowances()
     QVERIFY(success(edit("undo")));
     QVERIFY(std::abs(area(client.call("get_piece", {{"id", piece}}), "main_path") - 100) < 1e-5);
     QVERIFY(success(edit("redo")));
+}
+
+void McpTest::inactiveDraftBlock()
+{
+    const auto app = qEnvironmentVariable("SEAMLY_MCP_TEST_APP");
+    if (app.isEmpty())
+    {
+        QSKIP("Set SEAMLY_MCP_TEST_APP to run against the built Qt app.");
+    }
+    ApplicationSession session;
+    QVERIFY2(session.start(app, fixture), qPrintable(session.error));
+    auto &client = session.client;
+    const auto read = [&](const QString &name, const QJsonObject &args = {})
+    {
+        return client.call(name, args).value("structuredContent").toObject();
+    };
+    const auto edit = [&](const QString &name, QJsonObject args)
+    {
+        args.insert("state_token", read("get_pattern_summary").value("state_token"));
+        return read(name, args);
+    };
+    const auto block = edit("add_draft_block", {{"name", "Collar"}, {"point_name", "B"}, {"x", 0}, {"y", 0}});
+    QCOMPARE(block.value("active_draft_block"), QJsonValue("Collar"));
+    const auto points = read("list_objects").value("objects").toArray();
+    QCOMPARE(points.size(), 2);
+    const auto base = points.last().toObject().value("id");
+    const auto point = [&](const QString &name, const QString &angle)
+    {
+        return edit("create_point", {{"name", name}, {"base_point_id", base}, {"length", "10"}, {"angle", angle}})
+            .value("object")
+            .toObject()
+            .value("id");
+    };
+    const auto c = point("C", "0"), d = point("D", "270");
+    const QJsonArray nodes{QJsonObject{{"object_id", base}}, QJsonObject{{"object_id", c}},
+                           QJsonObject{{"object_id", d}}};
+    const auto piece = edit("create_piece", {{"name", "Triangle"}, {"nodes", nodes}});
+    QVERIFY(piece.value("id").isDouble());
+    const auto objects = read("list_objects").value("objects").toArray();
+    QCOMPARE(objects.size(), 7);
+    const auto first = edit("set_active_draft_block", {{"name", "MCP test"}});
+    QCOMPARE(first.value("active_draft_block"), QJsonValue("MCP test"));
+    QCOMPARE(first.value("object_count").toInt(), objects.size());
+    QCOMPARE(read("list_objects").value("objects").toArray(), objects);
+    QCOMPARE(read("get_object", {{"id", c}}).value("geometry").toObject().value("name"), QJsonValue("C"));
+    const auto id = piece.value("id");
+    QCOMPARE(read("get_piece", {{"id", id}}).value("main_path"), piece.value("main_path"));
+    QCOMPARE(read("get_pattern_summary").value("state_token"), first.value("state_token"));
+    const auto updated = edit("set_seam_allowance", {{"id", id}, {"enabled", true}, {"width", "1"}});
+    QVERIFY(updated.value("seam_allowance_path").toObject().value("area").toDouble() > 50);
+    QCOMPARE(read("get_pattern_summary").value("active_draft_block"), QJsonValue("MCP test"));
+    const auto snapshot = read("get_pattern_snapshot");
+    QCOMPARE(snapshot.value("piece_count").toInt(), 1);
+    const auto row = snapshot.value("pieces").toArray().at(0).toObject();
+    QCOMPARE(row.value("draft_block"), QJsonValue("Collar"));
+    QVERIFY(!row.value("main_path").toObject().contains("points"));
+    const auto full =
+        read("get_pattern_snapshot", {{"include_geometry", true}}).value("pieces").toArray().at(0).toObject();
+    QCOMPARE(full.value("main_path"), piece.value("main_path"));
+    QCOMPARE(full.value("nodes"), piece.value("nodes"));
+    QCOMPARE(read("validate_pattern").value("valid"), QJsonValue(true));
+    const auto edge = [&](int start, int end)
+    {
+        const auto outline = full.value("nodes").toArray();
+        return QJsonObject{{"piece_id", id},
+                           {"from_node_id", outline.at(start).toObject().value("node_id")},
+                           {"to_node_id", outline.at(end).toObject().value("node_id")}};
+    };
+    QJsonObject comparison{{"left", QJsonArray{edge(0, 1)}}, {"right", QJsonArray{edge(2, 0)}}, {"tolerance", 0.001}};
+    const auto equal = read("compare_seams", comparison);
+    QCOMPARE(equal.value("matches"), QJsonValue(true));
+    QVERIFY(qAbs(equal.value("left_length").toDouble() - 10) < 0.001);
+    comparison.insert("right", QJsonArray{edge(1, 2)});
+    QCOMPARE(read("compare_seams", comparison).value("matches"), QJsonValue(false));
+    comparison.insert("left", QJsonArray{edge(2, 0), edge(0, 1), edge(1, 2)});
+    comparison.insert("right", QJsonArray{QJsonObject{{"piece_id", id}}});
+    QCOMPARE(read("compare_seams", comparison).value("matches"), QJsonValue(true));
+    comparison.insert("right", QJsonArray{edge(0, 0)});
+    QCOMPARE(client.call("compare_seams", comparison).value("isError"), QJsonValue(true));
+    comparison.insert("right", QJsonArray{QJsonObject{{"piece_id", id}, {"path_id", 99999}}});
+    QCOMPARE(client.call("compare_seams", comparison).value("isError"), QJsonValue(true));
+
+    const auto before = snapshot.value("state_token");
+    const auto history = read("get_history").value("index").toInt();
+    const QJsonObject variable{{"tool", "set_variable"},
+                               {"arguments", QJsonObject{{"name", "#testWidth"}, {"formula", "2"}}}};
+    const auto batch = [&](const QString &width, bool dry_run)
+    {
+        const QJsonObject margin{{"tool", "set_seam_allowance"},
+                                 {"arguments", QJsonObject{{"id", id}, {"width", width}}}};
+        return QJsonObject{{"state_token", before},
+                           {"operations", QJsonArray{variable, margin}},
+                           {"label", "Paired edit"},
+                           {"dry_run", dry_run}};
+    };
+    QCOMPARE(read("batch_edit", batch("#testWidth", true)).value("valid"), QJsonValue(true));
+    QCOMPARE(client.call("batch_edit", batch("-#testWidth", false)).value("isError"), QJsonValue(true));
+    QCOMPARE(read("get_pattern_summary").value("state_token"), before);
+    QCOMPARE(read("get_history").value("index").toInt(), history);
+    const auto applied = read("batch_edit", batch("#testWidth", false));
+    QCOMPARE(applied.value("applied_count").toInt(), 2);
+    QCOMPARE(applied.value("undo_text"), QJsonValue("Paired edit"));
+    QCOMPARE(read("get_history").value("index").toInt(), history + 1);
+    QCOMPARE(client.call("batch_edit", batch("#testWidth", false)).value("isError"), QJsonValue(true));
+    const auto width = [&]()
+    {
+        return read("get_pattern_snapshot").value("pieces").toArray().at(0).toObject().value("width").toDouble();
+    };
+    QCOMPARE(width(), 2.0);
+    edit("undo", {});
+    QCOMPARE(width(), 1.0);
+    QCOMPARE(read("get_history").value("index").toInt(), history);
+    QCOMPARE(read("get_pattern_snapshot").value("variables"), snapshot.value("variables"));
+    edit("redo", {});
+    QCOMPARE(width(), 2.0);
+    QCOMPARE(edit("set_view", {{"mode", "piece"}}).value("mode"), QJsonValue("piece"));
+    QCOMPARE(read("get_piece", {{"id", id}}).value("main_path"), piece.value("main_path"));
+}
+
+void McpTest::sewingLines()
+{
+    const auto app = qEnvironmentVariable("SEAMLY_MCP_TEST_APP");
+    if (app.isEmpty())
+    {
+        QSKIP("Set SEAMLY_MCP_TEST_APP to run against the built Qt app.");
+    }
+    const QByteArray xml = R"(<pattern>
+  <version>0.7.7</version><unit>mm</unit><description/><notes/><measurements/><variables/>
+  <draftBlock name="Panel">
+    <calculation>
+      <point id="1" type="single" name="A" x="0" y="0" mx="1" my="1"/>
+      <point id="2" type="endLine" name="B" basePoint="1" angle="0" length="40" lineType="solidLine" mx="1" my="1"/>
+      <point id="3" type="endLine" name="C" basePoint="2" angle="270" length="30" lineType="solidLine" mx="1" my="1"/>
+    </calculation>
+    <modeling>
+      <point id="4" idObject="1" inUse="true" mx="0" my="0" type="modeling"/>
+      <point id="5" idObject="2" inUse="true" mx="0" my="0" type="modeling"/>
+      <point id="6" idObject="3" inUse="true" mx="0" my="0" type="modeling"/>
+      <path id="7" inUse="true" lineType="solidLine" name="Diagonal" type="2">
+        <nodes><node idObject="4" type="NodePoint"/><node idObject="6" type="NodePoint"/></nodes>
+      </path>
+    </modeling>
+    <pieces>
+      <piece id="8" inLayout="true" mx="0" my="0" name="Triangle" seamAllowance="false" version="2" width="0">
+        <nodes><node idObject="4" type="NodePoint"/><node idObject="5" type="NodePoint"/><node idObject="6" type="NodePoint"/></nodes>
+        <iPaths><record path="7"/></iPaths>
+      </piece>
+    </pieces>
+    <groups/><images/>
+  </draftBlock>
+</pattern>)";
+    ApplicationSession session;
+    QVERIFY2(session.start(app, xml), qPrintable(session.error));
+    auto &client = session.client;
+    const auto read = [&](const QString &name, const QJsonObject &args = {})
+    {
+        return client.call(name, args).value("structuredContent").toObject();
+    };
+    const auto snapshot = read("get_pattern_snapshot");
+    QCOMPARE(snapshot.value("unit"), QJsonValue("mm"));
+    const auto pieces = snapshot.value("pieces").toArray();
+    QCOMPARE(pieces.size(), 1);
+    const auto paths = pieces.first().toObject().value("internal_paths").toArray();
+    QCOMPARE(paths.size(), 1);
+    QCOMPARE(paths.first().toObject().value("name"), QJsonValue("Diagonal"));
+    QCOMPARE(paths.first().toObject().value("path_id").toInt(), 7);
+    QVERIFY(qAbs(paths.first().toObject().value("length").toDouble() - 50) < 1e-6);
+    QVERIFY(!paths.first().toObject().contains("points"));
+    const auto full = read("get_piece", {{"id", 8}}).value("internal_paths").toArray();
+    QCOMPARE(full.size(), 1);
+    QCOMPARE(full.first().toObject().value("points").toArray().size(), 2);
+    QJsonObject args{{"left", QJsonArray{QJsonObject{{"piece_id", 8}, {"path_id", 7}}}},
+                     {"right", QJsonArray{QJsonObject{{"piece_id", 8}, {"from_node_id", 6}, {"to_node_id", 4}}}},
+                     {"tolerance", 0.001}};
+    QCOMPARE(read("compare_seams", args).value("matches"), QJsonValue(true));
+    args.insert("right", QJsonArray{QJsonObject{{"piece_id", 8}, {"from_node_id", 4}, {"to_node_id", 5}}});
+    const auto unequal = read("compare_seams", args);
+    QCOMPARE(unequal.value("matches"), QJsonValue(false));
+    QVERIFY(qAbs(unequal.value("delta").toDouble() - 10) < 1e-6);
+    args.insert("tolerance", 10.1);
+    QCOMPARE(read("compare_seams", args).value("matches"), QJsonValue(true));
+    QCOMPARE(read("get_pattern_summary").value("state_token"), snapshot.value("state_token"));
 }
 
 QTEST_GUILESS_MAIN(McpTest)

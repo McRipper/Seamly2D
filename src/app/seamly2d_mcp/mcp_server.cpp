@@ -5,6 +5,7 @@
 #include <QJsonDocument>
 #include <QJsonParseError>
 #include <QLocalSocket>
+#include <QThread>
 #include <QStringList>
 #include <cmath>
 #include <stdexcept>
@@ -19,9 +20,11 @@ const QString modern_version = QStringLiteral("2026-07-28");
 const QString skill_extension = QStringLiteral("io.modelcontextprotocol/skills");
 const QString skill_uri = QStringLiteral("skill://seamly2d-pattern/SKILL.md");
 const QString instructions = QStringLiteral(
-    "Control the explicitly enabled local Seamly2D app. Read summary before edits and pass its latest state_token. "
+    "Control the explicitly enabled local Seamly2D app. Read summary or snapshot before edits and pass its latest "
+    "state_token. "
     "Never blindly retry an edit after timeout: read state. Undo/redo includes manual edits. Use dedicated tools for "
-    "common geometry; use validated create_tool/apply_pattern_xml for other persisted pattern features. Read the "
+    "common geometry and batch_edit for coordinated changes. Use validate_pattern and compare_seams to verify results. "
+    "Read the "
     "pattern skill for advanced edits. Save/export only to intended paths.");
 
 /** @brief Carry a JSON-RPC error code, message and optional structured details. */
@@ -41,7 +44,7 @@ struct ApplicationError : std::runtime_error
 /** @brief Return the public server name and implementation version. */
 QJsonObject serverInfo()
 {
-    return {{"name", "seamly2d"}, {"version", "0.4.0"}};
+    return {{"name", "seamly2d"}, {"version", "0.5.0"}};
 }
 
 /** @brief List supported MCP protocol versions, newest first. */
@@ -141,7 +144,8 @@ void validateValue(const QJsonObject &schema, const QJsonValue &value, const QSt
     }
     else if (type == "array")
     {
-        valid = value.isArray() && value.toArray().size() <= schema.value("maxItems").toInt(1000);
+        valid = value.isArray() && value.toArray().size() >= schema.value("minItems").toInt() &&
+                value.toArray().size() <= schema.value("maxItems").toInt(1000);
         if (valid)
         {
             for (const auto &item : value.toArray())
@@ -409,28 +413,43 @@ QJsonValue McpServer::handle(const QJsonValue &request)
         }
         else if (method == "tools/call")
         {
-            QJsonObject definition;
-            for (const auto &entry : tools())
+            const auto catalog = tools();
+            const auto schemaFor = [&catalog](const QJsonValue &name)
             {
-                if (entry.toObject().value("name") == params.value("name"))
+                for (const auto &entry : catalog)
                 {
-                    definition = entry.toObject();
-                    break;
+                    if (entry.toObject().value("name") == name)
+                    {
+                        return entry.toObject().value("inputSchema").toObject();
+                    }
+                }
+                throw RpcError{-32602, "Unknown tool.", {}};
+            };
+            const auto arguments = params.contains("arguments") ? params.value("arguments") : QJsonValue(QJsonObject{});
+            validateValue(schemaFor(params.value("name")), arguments, "");
+            if (params.value("name") == QJsonValue("batch_edit"))
+            {
+                const auto operations = arguments.toObject().value("operations").toArray();
+                for (int i = 0; i < operations.size(); ++i)
+                {
+                    const auto operation = operations.at(i).toObject();
+                    auto args = operation.value("arguments").toObject();
+                    const auto path = QStringLiteral("operations[%1].arguments.").arg(i);
+                    if (args.contains("state_token"))
+                    {
+                        throw RpcError{-32602, "Unexpected argument: " + path + "state_token", {}};
+                    }
+                    args.insert("state_token", arguments.toObject().value("state_token"));
+                    validateValue(schemaFor(operation.value("tool")), args, path);
                 }
             }
-            if (definition.isEmpty())
-            {
-                throw RpcError{-32602, "Unknown tool.", {}};
-            }
-            const auto arguments = params.contains("arguments") ? params.value("arguments") : QJsonValue(QJsonObject{});
-            validateValue(definition.value("inputSchema").toObject(), arguments, "");
             try
             {
                 const auto name = params.value("name").toString();
                 QJsonObject data;
                 if (name == "get_pattern_schema")
                 {
-                    data = {{"version", "0.7.6"}, {"xsd", QString::fromUtf8(asset("pattern.xsd"))}};
+                    data = {{"version", "0.7.7"}, {"xsd", QString::fromUtf8(asset("pattern.xsd"))}};
                 }
                 else
                 {
@@ -489,8 +508,21 @@ QJsonObject McpServer::callBridge(const QString &socket_path, const QString &met
         };
         QLocalSocket socket;
         socket.setReadBufferSize(max_reply_bytes + 1);
-        socket.connectToServer(socket_path);
-        bridgeRequire(socket.waitForConnected(remaining()), socket.errorString());
+        // Tolerate a listener still starting. Once connected, never replay a request.
+        for (;;)
+        {
+            socket.connectToServer(socket_path);
+            if (socket.waitForConnected(remaining()))
+            {
+                break;
+            }
+            const auto error = socket.error();
+            bridgeRequire(timer.elapsed() < 750 && (error == QLocalSocket::ServerNotFoundError ||
+                                                    error == QLocalSocket::ConnectionRefusedError),
+                          socket.errorString());
+            socket.abort();
+            QThread::msleep(50);
+        }
         const auto request = QJsonDocument(QJsonObject{{"id", 1}, {"method", method}, {"params", arguments}})
                                  .toJson(QJsonDocument::Compact) +
                              '\n';

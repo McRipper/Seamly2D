@@ -15,6 +15,7 @@ on:
     branches:
     - develop
     - 'feat-*'
+    - 'feat/**'
   pull_request:
 
 permissions:
@@ -41,7 +42,7 @@ jobs:
           echo "version_number=${ymd}.$((10#${hhmm}))" >> $GITHUB_OUTPUT
 
   linux-test:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/'))
     name: 'Linux: Run unit tests'
     runs-on: ubuntu-22.04
 
@@ -198,6 +199,18 @@ jobs:
           fi
           make -j$(sysctl -n hw.logicalcpu)
 
+      - name: Run native MCP tests against the macOS bundle
+        working-directory: src/test/McpTest
+        env:
+          SEAMLY_MCP_TEST_APP: ${{ github.workspace }}/src/app/seamly2d/bin/Seamly2D.app/Contents/MacOS/Seamly2D
+          SEAMLY_MCP_TEST_SERVER: ${{ github.workspace }}/src/app/seamly2d/bin/Seamly2D.app/Contents/MacOS/seamly2d-mcp
+        run: |
+          qmake McpTest.pro -config release
+          make -j$(sysctl -n hw.logicalcpu)
+          test -x "$SEAMLY_MCP_TEST_APP"
+          test -x "$SEAMLY_MCP_TEST_SERVER"
+          ./bin/McpTest
+
       - uses: actions/upload-artifact@v7
         with:
           name: Seamly2D-macos.zip
@@ -304,6 +317,9 @@ jobs:
           New-Item -ItemType Directory -Path windows-build
           Copy-Item -Path 'src\app\seamly2d\bin\*' -Destination windows-build -Recurse
           Copy-Item -Path 'src\app\seamlyme\bin\*' -Destination windows-build -Recurse -Force
+          if (-not (Test-Path -LiteralPath 'windows-build\seamly2d-mcp.exe' -PathType Leaf)) {
+            throw 'The Windows build is missing the Seamly2D MCP companion.'
+          }
 
       - name: Upload Windows build files
         uses: actions/upload-artifact@v7
@@ -369,8 +385,11 @@ jobs:
   document:
     permissions:
       contents: write
-    # Deploy documentation for releases and pre-releases.
-    if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true' && github.ref == 'refs/heads/develop')
+    # Keep feat/* test builds from publishing development docs to GitHub Pages.
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'push' && !startsWith(github.ref, 'refs/heads/feat/')) ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true' && github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
 
     steps:

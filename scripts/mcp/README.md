@@ -6,6 +6,28 @@ installation and Mac app bundle.
 A portable plugin packages its launcher and a pattern-authoring skill. The native
 server also serves that skill from compiled resources.
 
+## Approval prompts and reconnecting
+
+The two Codex examples scope approval settings to `[mcp_servers.seamly2d]`.
+Use one registration per instance. A plugin and a direct registration can
+expose the same app under different server names with different policies.
+Use the same server name as your [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp).
+After changing it, reconnect the client or start a fresh session.
+
+With `default_tools_approval_mode = "writes"`, inspection is normally automatic.
+The examples explicitly allow view, selection and active block changes and
+request confirmation for `get_measurements_file`, which accepts an external
+file path. Model edits, saves and exports still require approval. Approvals
+for shell commands, sandbox access or managed policies are independent.
+A batch counts as one write request, even with `dry_run`.
+
+**Enable MCP at startup** in the MCP menu opts in to reusing the endpoint on
+the next GUI launch. It is off by default. An explicit `SEAMLY_MCP_SOCKET`
+overrides the saved path. The companion reconnects on the next call and
+allows about 750 ms for a missing or refused endpoint to start listening.
+It never resends a request once connected. Read the current state after any
+disconnect, especially before repeating an edit.
+
 ## Build and connect
 
 Build the normal qmake app project. On macOS the companion is deployed to
@@ -79,8 +101,8 @@ path, or `~/.seamly2d/mcp/app.sock`; a new default directory is created privatel
 On macOS/Linux, for startup through `SEAMLY_MCP_SOCKET`, the socket parent must already exist,
 belong to the user, and have mode `0700`.
 Keep its full path under 100 bytes on macOS. Give separate app instances separate
-sockets. A listener starts only through `SEAMLY_MCP_SOCKET` or an explicit click
-on the MCP button; quitting that app stops it. An existing socket is never removed on startup. Remove a stale socket after
+sockets. Enable the listener via the environment, the MCP button or the
+startup preference. Quitting the app stops it. An existing socket is never removed on startup. Remove a stale socket after
 a crash only when its app is no longer running. App and companion run as the same
 user on the same computer. Discovery works while the GUI is closed; document
 calls return a connection error until it is running.
@@ -128,14 +150,14 @@ from activating it through a host's skill-loading mechanism.
 
 ## Tools
 
-The server exposes **46 tools**. `tools/list` is the authoritative catalog with
+The server exposes **50 tools**. `tools/list` is the authoritative catalog with
 input schemas and read/write annotations. Codex invokes these tools directly;
 results are returned as structured data.
 
 | Area | Tools |
 | --- | --- |
-| Inspect | `get_pattern_summary`, `list_objects`, `get_object`, `get_selection`, `get_preview`, `list_pieces`, `get_history` |
-| Documents | `new_pattern`, `open_pattern`, `save_pattern`, `close_pattern`, `get_pattern_xml`, `apply_pattern_xml`, `get_pattern_schema` |
+| Inspect | `get_pattern_summary`, `get_pattern_snapshot`, `validate_pattern`, `compare_seams`, `list_objects`, `get_object`, `get_selection`, `get_preview`, `list_pieces`, `get_history` |
+| Documents | `batch_edit`, `new_pattern`, `open_pattern`, `save_pattern`, `close_pattern`, `get_pattern_xml`, `apply_pattern_xml`, `get_pattern_schema` |
 | Draft blocks | `add_draft_block`, `rename_draft_block`, `set_active_draft_block` |
 | Measurement files / sizes | `get_measurements_status`, `get_measurements_file`, `write_measurements_file`, `attach_measurements`, `detach_measurements`, `set_gradation` |
 | Pieces / seam allowance | `get_piece`, `create_piece`, `update_piece`, `delete_piece`, `set_seam_allowance` |
@@ -161,6 +183,74 @@ Replacing unsaved work requires `discard_changes=true`. Saving or exporting over
 a different existing destination requires `overwrite=true`. Saves use an absolute
 `.sm2d` path. Edits do not implicitly save. The server exposes no arbitrary shell
 or script execution tool.
+
+## Coordinated edits and sewing checks
+
+Use `get_pattern_snapshot` to read the unit, token, active block, selection,
+custom variables, measurement link and each piece’s bounds, area and internal
+path IDs. Areas use squared document units. Use `get_piece` for one piece’s
+node IDs or `include_geometry: true` for all outlines and sampled paths.
+Construction objects are paged separately through `list_objects`.
+
+`compare_seams` sums each side in the document unit. For example, in a cm
+pattern this compares a pair of internal lines to one contour segment with
+a 1 mm tolerance. Substitute IDs from the current pattern.
+
+```json
+{
+  "left": [{"piece_id": 11, "path_id": 21}, {"piece_id": 12, "path_id": 22}],
+  "right": [{"piece_id": 13, "from_node_id": 30, "to_node_id": 34}],
+  "tolerance": 0.1
+}
+```
+
+A segment with only `piece_id` measures the closed sewing line. For spans,
+use distinct included point nodes in contour order, wrapping at the end.
+Pieces with built-in allowances require explicit internal sewing lines.
+Results use the app's sampled curves. Positive `delta` means the left side is
+longer. Check any intended ease separately. `validate_pattern` also runs the
+isolated parser on a private copy and checks for finite, nonzero contour
+areas and stale measurements. These checks cannot establish fit.
+
+`batch_edit` takes 1–64 ordered changes in Draft mode and checks the final
+XML before publishing it as one undoable change. Allowed tools are
+`set_variable`, `delete_variable`, `update_object`, `delete_object`,
+`create_tool` and `set_seam_allowance`. Each uses its usual schema without
+a nested token. Saving, exporting and nested batches are excluded. Example
+arguments for a trial run follow. Replace the token and IDs with live values.
+
+```json
+{
+  "state_token": "<latest state_token>",
+  "label": "Adjust both sleeve allowances",
+  "dry_run": true,
+  "operations": [
+    {"tool": "set_variable", "arguments": {"name": "#sleeveSA", "formula": "1"}},
+    {"tool": "set_seam_allowance", "arguments": {"id": 11, "width": "#sleeveSA"}},
+    {"tool": "set_seam_allowance", "arguments": {"id": 12, "width": "#sleeveSA"}}
+  ]
+}
+```
+
+Remove `dry_run` to commit after reviewing the trial. A stale token or any
+invalid operation leaves the current document and undo history unchanged.
+
+### Blender reference panels
+
+Save the structured content of `get_pattern_snapshot` with `include_geometry`
+enabled as a local JSON file. It can contain private pattern and path data.
+Use a new output file and an empty background Blender process.
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+  --python scripts/mcp/snapshot_to_blender.py -- snapshot.json panels.blend
+```
+
+The importer converts cm, mm and inches to metres, reverses the drawing Y axis,
+checks panel areas after tessellation and groups panels by draft block.
+Allowance and internal curves follow the panel when it moves. The scene
+provides flat reference geometry. Cloth simulation still requires meshing,
+sewing constraints, material settings and a fitting form.
 
 ## Advanced model features
 

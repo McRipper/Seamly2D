@@ -7035,6 +7035,19 @@ bool MainWindow::LoadPattern(const QString &fileName, const QString &customMeasu
         return false;
     }
 
+    catch (const qmu::QmuParserError &error)
+    {
+        // Checking a linked measurement table tokenizes formulas before fullParseFile().
+        qCCritical(vMainWindow, "%s", qUtf8Printable(error.GetMsg()));
+        qApp->setOpeningPattern();
+        Clear();
+        if (!Application2D::isGUIMode())
+        {
+            qApp->exit(V_EX_DATAERR);
+        }
+        return false;
+    }
+
     fullParseFile();
 
     if (guiEnabled)
@@ -8309,7 +8322,7 @@ void MainWindow::processCommandLine()
 
         // Used only by the local MCP validator on its private temporary copy.
         const QString normalizedOutput = qEnvironmentVariable("SEAMLY_MCP_NORMALIZE_OUTPUT");
-        if (loaded && cmd->IsTestModeEnabled() && !normalizedOutput.isEmpty())
+        if (loaded && cmd->isTestModeEnabled() && !normalizedOutput.isEmpty())
         {
             QString error;
             if (!QDir::isAbsolutePath(normalizedOutput) || !doc->SaveDocument(normalizedOutput, error))
