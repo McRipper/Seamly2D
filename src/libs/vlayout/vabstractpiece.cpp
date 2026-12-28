@@ -493,6 +493,13 @@ QVector<QPointF> VAbstractPiece::EkvPoint(const VSAPoint &p1Line1, const VSAPoin
         return QVector<QPointF>(); // Wrong edges
     }
 
+    // Both offset edges already meet at this vertex. Intersecting them again
+    // can introduce a rounding error and a zero-length corner cut at (0, 0).
+    if (p2Line1.GetSABefore(width) == 0 && p2Line2.GetSAAfter(width) == 0)
+    {
+        return {p2Line1};
+    }
+
     const QLineF bigLine1 = createParallelLine(p1Line1, p2Line1, width );
     const QLineF bigLine2 = createParallelLine(p2Line2, p1Line2, width );
     QPointF CrosPoint;

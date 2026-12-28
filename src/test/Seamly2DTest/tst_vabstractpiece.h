@@ -65,6 +65,7 @@ public:
 private slots:
     void EquidistantRemoveLoop_data();
     void EquidistantRemoveLoop() const;
+    void zeroAllowanceVertex() const;
     void sumTrapezoids() const;
     void PathRemoveLoop_data() const;
     void PathRemoveLoop() const;

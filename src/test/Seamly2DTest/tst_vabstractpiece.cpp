@@ -132,6 +132,24 @@ void TST_VAbstractPiece::EquidistantRemoveLoop() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+void TST_VAbstractPiece::zeroAllowanceVertex() const
+{
+    // Three consecutive vertices from issue 646. The two edges meet at the
+    // original corner for both a global zero width and a local override.
+    VSAPoint previous(318.399821550426, 1482.3420394305313);
+    VSAPoint corner(296.8623392144576, 1476.3117558977842);
+    VSAPoint next(275.06858248601475, 1469.6661503312146);
+    const QVector<QPointF> expected{corner};
+    QCOMPARE(VAbstractPiece::EkvPoint(previous, corner, next, corner, 0), expected);
+
+    previous.SetSAAfter(0);
+    corner.SetSABefore(0);
+    corner.SetSAAfter(0);
+    next.SetSABefore(0);
+    QCOMPARE(VAbstractPiece::EkvPoint(previous, corner, next, corner, 37.795275590551185), expected);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 QVector<VSAPoint> TST_VAbstractPiece::InputPointsCase1() const
 {
 
